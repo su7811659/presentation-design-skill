@@ -17,6 +17,9 @@ For the sequence: compare three consecutive pages at a time; look for repeated t
 
 Record concrete slide numbers, issues, repairs and re-render outcomes. Aesthetic assessment is subjective; don't invent a numerical score or claim independent reviewer approval. Re-run the visual checks on changed slides and neighboring contact sheets. If actual images cannot be rendered or inspected, report the gate as unverified.
 
+## Gate B2: source assets and screenshots
+Check whether real assets were used where they materially help (not by quota). Inspect every inserted visual at slide scale, including crop, readability, attribution, original URL, date/version, permissions and privacy. Confirm screenshots actually came from the stated page, excerpts and simulations are labeled, logos do not imply endorsement, and source assets/fallbacks render offline when claimed. For community feedback, inspect source links, translation accuracy, dates, sample caveats, deduplication, contrasting findings and scroll affordance. See [asset sourcing](asset-sourcing.md).
+
 ## Gate C: engineering QA
 Check slide count, footer/page numbering, navigation, sources, speaker notes and transitions. Measure clipping and overflow of actual content, including headers, chart labels, interactive alternate states and expansion. Test keyboard navigation, slide index, reset, click and accessibility states, presenter sync and offline behavior where applicable. Test at common resolutions; do not claim exhaustive interaction coverage if only representative states were exercised. An intentional inline expansion may scroll, but the default view and critical limits should not be clipped.
 

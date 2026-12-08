@@ -17,6 +17,7 @@ Example request:
 - `SKILL.md` — core workflow and quality gates
 - `references/visual-design.md` — typography, layout, color, imagery and icon decisions
 - `references/storytelling.md` — narrative, experiment explanation and evidence
+- `references/asset-sourcing.md` — visual grounding, logos, screenshot capture, community evidence and provenance
 - `references/interaction.md` — meaningful interactions for HTML presentations
 - `references/review-gates.md` — visual review and separate engineering QA
 - `templates/storyboard.md` — slide-by-slide planning
