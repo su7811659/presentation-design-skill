@@ -18,9 +18,11 @@ Example request:
 - `references/visual-design.md` — typography, layout, color, imagery and icon decisions
 - `references/storytelling.md` — narrative, experiment explanation and evidence
 - `references/asset-sourcing.md` — visual grounding, logos, screenshot capture, community evidence and provenance
+- `references/community-research.md` — public user feedback collection, classification, statistics, applicable scenarios, and comparison with own research
 - `references/interaction.md` — meaningful interactions for HTML presentations
 - `references/review-gates.md` — visual review and separate engineering QA
 - `templates/storyboard.md` — slide-by-slide planning
+- `templates/community-evidence.md` — reusable source ledger, codebook and claim-to-evidence matrix
 - `templates/review-report.md` — review log and release decision
 - `examples/anti-patterns.md` — practical before/after examples (synthetic)
 

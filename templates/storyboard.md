@@ -19,3 +19,7 @@ For each set of consecutive slides: why do the reading paths differ or intention
 | | | | | | |
 
 Use a logo, screenshot, original figure, faithful redraw, linked excerpt, or no asset depending on the purpose. Record why; do not force a visual on every slide.
+
+## Community research thread (optional)
+
+If community evidence helps answer the audience's question, plan where to introduce individual voices, summarize distributions/themes, describe suitable/caution scenarios, and revisit claims after own results. Link to the [evidence ledger and comparison matrix](community-evidence.md). Specify the actual eligible sample and limitations, and how platform identity, tags and filters serve the reading experience. Do not force a community section or a fixed slide count.

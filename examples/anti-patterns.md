@@ -21,3 +21,15 @@ After: “Requests fell, but total elapsed time barely changed. In several sampl
 ## Cosmetic redesign
 Before: replace green with blue; delete every icon; keep the same layout and type sizes.
 After: choose a focal point and reading path per slide, use icons where they clarify actual objects or actions, and establish strong typography with restrained accents. Review the full rendered sequence. Do not count icons as a design quality metric.
+
+## Padding a requested community sample
+Before: report 200 reviews by combining comments, likes, bug tickets, cross-posts and benchmark runs; put every topic tag into a pie chart.
+After: report the actual verified sample, distinguish firsthand experiences from technical issues and feature requests, deduplicate repeated measurements, use exclusive conclusion categories for a distribution and separate bars for overlapping tags. Show scope and selection bias. A study with 200 runs is one contribution, not 200 reviewers.
+
+## Platform logos as decoration or jargon as a headline
+Before: identical icon cards on every slide, or a configuration-only comment with an unexplained API setting as a usage review.
+After: small real platform marks identify the source of each entry, multiple meaningful tags enable browsing, and concise translated headlines explain what happened in a familiar task. Keep configuration-only details in technical notes if useful.
+
+## Community observations without payoff
+Before: present a positive testimonial at the start, show unrelated benchmark results, and conclude the community was correct.
+After: extract specific claims and conditions, compare each to the appropriate own test and metric, label directional consistency or the actual evidence gap, and explicitly say when a comparison is retrospective. Retain opposing findings and untested scenarios.
