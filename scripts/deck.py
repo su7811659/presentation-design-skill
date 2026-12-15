@@ -8,6 +8,7 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from speaker import note_lines
 from styles import LAYOUTS, PRESETS, tokens
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,7 @@ def metric(raw):
     return m
 
 
-def compile_slide(s, ledger, t, preview):
+def compile_slide(s, ledger, t, preview, level):
     sid = s["id"]
     require(s, "id", "section", "takeaway", "layout")
     if not re.fullmatch("[A-Za-z][A-Za-z0-9_-]*", sid) or s["role"] not in ("main", "appendix"):
@@ -84,13 +85,26 @@ def compile_slide(s, ledger, t, preview):
     notes = s.get("notes", {})
     if not preview:
         require(notes, "open", "say", "point", "bridge")
-    speech = " ".join(notes.get(k, "") for k in ("open", "say", "bridge"))
+    turns = notes.get("interactions", [])
+    if not isinstance(turns, list) or (turns and level != "real"):
+        raise ValueError(f"{sid}: notes.interactions requires a list and interaction_level real")
+    spoken = [notes.get("open", ""), notes.get("say", "")]
+    response_s = 0
+    for turn in turns:
+        require(turn, "prompt", "expected", "fallback")
+        response_s += number(turn["wait_s"], positive=True)
+        # Budget the silence path. The expected answer is a cue, not speaker copy.
+        spoken.extend([turn["prompt"], turn["fallback"]])
+    speech = " ".join([*spoken, notes.get("bridge", "")])
+    if not preview and level == "none" and re.search(r"[?？]", speech):
+        print(f"REVIEW {sid}: none — verify immediate self-answer or rewrite as a statement")
     plan = {
         "id": sid,
         "role": s["role"],
         "takeaway": s["takeaway"],
         "visible": visible,
         "speech": speech,
+        "response_s": response_s,
         "metrics": ms,
         "buttons": 0,
         "tabs": 0,
@@ -100,7 +114,7 @@ def compile_slide(s, ledger, t, preview):
         "action_s": number(s.get("action_s", 0)),
         "pause_s": number(notes.get("pause_s", 0) if preview else notes["pause_s"]),
     }
-    if not preview and plan["planned_s"] <= plan["action_s"] + plan["pause_s"]:
+    if not preview and plan["planned_s"] <= plan["action_s"] + plan["pause_s"] + response_s:
         raise ValueError(f"{sid}: no time to speak")
     if "[你的經驗]" in visible + speech:
         print(f"REVIEW {sid}: [你的經驗] unresolved, draft only")
@@ -113,7 +127,10 @@ def compile_deck(d, preview=False):
     ids = [s["id"] for s in d["slides"]]
     if not ids or len(ids) != len(set(ids)):
         raise ValueError("empty deck or duplicate ID")
-    rows = [compile_slide(s, d.get("ledger", {}), t, preview) for s in d["slides"]]
+    level = d.get("interaction_level", "none")
+    if level not in ("none", "rhetorical", "real"):
+        raise ValueError("interaction_level must be none, rhetorical or real")
+    rows = [compile_slide(s, d.get("ledger", {}), t, preview, level) for s in d["slides"]]
     if preview:
         # Arithmetic must hold even on the first sample.
         for row in rows:
@@ -137,6 +154,9 @@ def compile_deck(d, preview=False):
         )
         if k in d
     }
+    if level == "real" and not any(r["response_s"] for r in rows if r["role"] == "main"):
+        raise ValueError("real participation requires at least one main slide interaction")
+    plan["interaction_level"] = level
     plan["slides"] = rows
     if audit["audit"](plan):
         raise ValueError("fix the audit failures before rendering")
@@ -165,11 +185,8 @@ def compile_deck(d, preview=False):
 
 
 def notes_text(s, row):
-    n = s["notes"]
     sources = list(dict.fromkeys(m["source"] for m in row["metrics"]))
-    return "\n\n".join(
-        [n["open"], n["say"], f"〔{n['point']} · {n['pause_s']} s〕", n["bridge"], *sources]
-    )
+    return "\n\n".join([*note_lines(s["notes"]), *sources])
 
 
 def clock(seconds):
@@ -188,9 +205,13 @@ def speaker_pack(d, rows, run):
         raise ValueError("run must use main slide IDs only")
     out = [
         "# " + d["title"],
+        f"主講互動程度 {d.get('interaction_level', 'none')}，問答另計。",
         "## 開場約 30 秒與結尾 · 建議背下來",
         d.get(
-            "opening", rows[0]["speech"] if main[0]["seconds"] <= 35 else main[0]["notes"]["open"]
+            "opening",
+            rows[0]["speech"]
+            if main[0]["seconds"] <= 35 and not rows[0]["response_s"]
+            else main[0]["notes"]["open"],
         ),
         main[-1]["notes"]["bridge"],
         "## 時間地圖 · 分:秒",

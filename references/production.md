@@ -46,6 +46,18 @@ Omit `--pptx` for a standard-library build. Output includes `deck.html`, optiona
 
 Use one time unit in JSON, seconds. Convert the storyboard minutes once. Each chart row has name, kind, source, scope and group. A share requires count and n. The renderer generates the fraction and one-decimal percentage. A saving uses [matched rows and a checked label](audit.md#supported-numeric-checks) with total and mean. Small-sample points show baseline minus candidate in pair order, up to eight pairs. Name the unit, sign convention and order on the page. For larger studies or unsupported metrics use a suitable separate adapter and the manual review path. Never discard inconvenient rows to fit. The audit compares visible percentages with mapped rows and excludes appendix time. Verify intended meaning, source accuracy, spoken values and actual rendered text separately.
 
+## Audience interaction
+
+Write the inferred or confirmed `interaction_level` from the [assumption card](collaboration.md) into the spec. Use `none`, `rhetorical` or `real`. Legacy JSON defaults to `none`. Check all lines for [audience participation](interaction.md#audience-participation). Punctuation alone cannot distinguish a quoted question or self-answer from a request for responses. Review any flagged question and check implicit requests manually.
+
+For `real`, add a nonempty `notes.interactions` array on each participating page. The compiler requires at least one main-route prompt. Each prompt follows the main explanation and precedes the bridge. A single example entry follows.
+
+```json
+{"prompt":"請各組說出一項要提供的資料。","expected":"一項輸入，例如錯誤訊息","wait_s":15,"fallback":"我先示範，把這段錯誤訊息貼進去。"}
+```
+
+Budget for the prompt, wait or exercise, and spoken fallback. Keep this time within the page's `seconds`. The audit counts the fallback conservatively and excludes the expected answer from speaker text. Never duplicate the wait in `pause_s`, `action_s` or the Q&A reserve. Rehearse the actual exchange.
+
 ## Live and reading controls
 
 Open the HTML locally in a modern browser. Arrow keys, Page Up and Page Down follow the main route. I opens searchable navigation, Esc closes it or returns from backup. P opens a synchronized presenter window with current and next previews, notes, timer and private search. Allow popups for that local file. B blanks the audience display, D toggles drawing, C clears ink. R toggles a phone-friendly reading route with searchable pages, notes and expandable evidence. Use a URL fragment such as `#A01` for direct access. If the presenter display fails, use the separate speaker pack. For slow hardware or unavailable browser features, switch to the tested PDF.

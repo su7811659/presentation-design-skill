@@ -4,6 +4,8 @@ from html import escape as esc
 from pathlib import Path
 from string import Template
 
+from speaker import note_lines
+
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 
 
@@ -79,8 +81,7 @@ def slide(s, r, t, route):
         else ""
     )
     n = s.get("notes", {})
-    cue = f"〔{n['point']} · {n['pause_s']} s〕"
-    notes = "".join(f"<p>{esc(line)}</p>" for line in (n["open"], n["say"], cue, n["bridge"]))
+    notes = "".join(f"<p>{esc(line)}</p>" for line in note_lines(n))
     return f'''<article id="{s["id"]}" data-role="{s["role"]}" data-seconds="{r["planned_s"]}" tabindex="-1">
 {frame(s, r, t, route)}
 {details}<aside>{notes}</aside></article>'''

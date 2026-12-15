@@ -1,6 +1,7 @@
 # Storyboard
 
 - Audience, prior knowledge and decision
+- Audience interaction level ___ (none / rhetorical / real) and basis ___
 - Delivery mode, device, output, language and user constraints
 - Source boundaries and material limitations
 - Live slot ___ min, less Q&A ___, setup ___ and contingency ___ = ___ min available
@@ -23,6 +24,12 @@ For a reading-only page, use one takeaway and mark speaking time inapplicable. D
 | ID | Starting state | Optional action | What changes | Fallback sentence | Return path |
 |---|---|---|---|---|---|
 | | | | | | |
+
+For real participation, include one row per prompt. Count response time once within the page budget, separate from demo time and reserved Q&A.
+
+| ID | Exact spoken prompt | Expected response | Response seconds | Silence fallback |
+|---|---|---|---:|---|
+| | | | | |
 
 ## Evidence and assets
 

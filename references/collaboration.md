@@ -6,16 +6,18 @@ The speaker should be able to tell the story while the pages are still cheap to 
 
 Choose a mode first from the request. Put the inferred mode on the card, so choosing a mode costs no extra question. Read supplied material and the project's [taste profile](../templates/taste-profile.md) locally. Ask only about missing constraints that change the work. Six question groups maximum across intake, including follow-ups.
 
-1. Who is listening, what do they know and what should they do or decide on leaving?
+1. Who is listening, what do they know and what should they do or decide on leaving, and is live participation intended?
 2. How many minutes, including how much Q&A, setup and contingency?
 3. Where are the allowed sources, raw rows, demos and personal material?
 4. Which output and use (live, reading, both), language and device?
 5. Which reference or style preference, if any?
 6. Which hard constraints apply, including a mandatory master, confidentiality and fixed pages?
 
+Infer [audience participation](interaction.md#audience-participation) from the setting unless specified. Include `interaction_level` on the card without adding a seventh question. Speaker-operated demos and Q&A after the talk do not imply audience participation during the talk. The chosen level takes precedence over type-specific suggestions such as votes or owner confirmation.
+
 Infer evidence form from the sources. Use [outcome routing](types.md) for a primary and at most one secondary. If facts are missing, give a labeled assumption or mark the claim unresolved. Do not turn a research gap into a fact. Show one editable card together with the first comparison. Example in the speaker's language:
 
-> **假設卡**　標準｜工程主管要決定是否試辦｜決策＋技術，依據是配對測試｜15 分鐘含問答 3、緩衝 1，主講 11｜內部 CSV，限本機｜繁中 PPTX＋PDF，會議室，沿用公司母片。待確認的是失敗案例是否也列入分母。
+> **假設卡**　標準｜工程主管要決定是否試辦｜互動 none（主講不等回應，問答另計）｜決策＋技術，依據是配對測試｜15 分鐘含問答 3、緩衝 1，主講 11｜內部 CSV，限本機｜繁中 PPTX＋PDF，會議室，沿用公司母片。待確認的是失敗案例是否也列入分母。
 >
 > **A 小規模試辦**　先試一組，再決定是否擴大。成本門檻 → 配對結果 → 風險與停止條件。<br>
 > **B 暫緩採用**　先補失敗樣本，再評估。資料缺口 → 影響 → 補測責任人。<br>

@@ -1,4 +1,18 @@
-# Interaction design for HTML presentations
+# Audience participation
+
+Infer the level from the actual session and record it on the assumption card. Honor an explicit choice. Apply the level to openings, examples, transitions and closing lines in every format. Keep the six intake groups. Separate reserved Q&A, rehearsal questions, on-screen headings and presenter-operated controls from requests for a live response.
+
+| Level | When to infer | Script gate |
+|---|---|---|
+| `none` | Routine internal, RD or executive reports, recorded briefings | State the point directly or answer it immediately. No requests for a show of hands, responses, guesses, chat input or waiting for volunteers. |
+| `rhetorical` | The speaker wants a question-led explanation without participation | Say the question and answer in the same beat. No response cue or polling time. |
+| `real` | A workshop, poll, exercise or explicit audience discussion | Write the exact prompt, expected observable response, positive wait or activity seconds and a speakable fallback for silence. Include the full exchange in page and route budgets. |
+
+For example, replace 「你會怎麼請 Claude 幫忙？」 in a routine RD report with 「我先把錯誤訊息交給 Claude，請它列出可能的原因。」 For a rhetorical delivery use 「第一步要給它什麼？我先給它錯誤訊息。」 For a workshop ask 「請各組說出一項要提供的資料。」 Expect an input such as a log, allow 15 seconds, then use 「我先示範，把這段錯誤訊息貼進去。」 if nobody answers.
+
+Before delivery, read every spoken line and stage cue. Catch implicit invitations such as 「請大家猜一下」 even without a question mark. Keep the talk understandable if nobody responds. Rehearse each fallback, verify the waiting time and remove the interaction if the route cannot fit. See the [structured input](production.md#audience-interaction).
+
+## Interaction design for HTML presentations
 
 Interaction should support a speaker's narrative, not require the audience to discover a web app. The default slide should tell the story even if no controls are used.
 

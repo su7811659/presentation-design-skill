@@ -140,8 +140,12 @@ def audit(data):
             actions += action
             demos += int(action > 0)
             sh, sw = counts(speech)
-            estimate = 60 * (sh / han_rate + sw / word_rate) + action + number(slide["pause_s"])
+            response = number(slide.get("response_s", 0))
+            estimate = (60 * (sh / han_rate + sw / word_rate) + action
+                        + number(slide["pause_s"]) + response)
             budget = number(slide.get("planned_s", 0))
+            if response and estimate > budget + 1e-8:
+                failures.append(f"{key}: audience response and speech exceed page budget")
             print(f"    planned {budget}s, estimated {estimate:.1f}s")
             planned += max(estimate, budget)
         unmatched = PCT.findall(visible)

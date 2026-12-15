@@ -139,6 +139,68 @@ class DeckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             deck.speaker_pack(self.d, rows, run)
 
+    def test_routine_and_rhetorical(self):
+        self.d.pop("interaction_level")
+        _, rows, plan = self.compile()
+        self.assertEqual(plan["interaction_level"], "none")
+        self.assertFalse(any(r["response_s"] for r in rows))
+        self.d["slides"][1]["notes"]["open"] = "誰需要協助？四位新讀者。"
+        self.assertIn("verify immediate self-answer", self.cli())
+        self.d["interaction_level"] = "rhetorical"
+        self.assertNotIn("verify immediate self-answer", self.cli())
+        self.d["interaction_level"] = "sometimes"
+        self.cli(ok=False)
+
+    def test_workshop(self):
+        self.d["interaction_level"] = "real"
+        self.assertIn("requires at least one", self.cli(ok=False))
+        turns = [
+            {
+                "prompt": "請每組選一項。",
+                "expected": "一個地點",
+                "fallback": "我先選一樓。",
+                "wait_s": 6,
+            },
+            {
+                "prompt": "說說理由。",
+                "expected": "一句理由",
+                "fallback": "櫃檯就在旁邊。",
+                "wait_s": 5,
+            },
+        ]
+        page = self.d["slides"][2]
+        page["seconds"] = 55
+        page["notes"]["interactions"] = turns
+        self.cli()
+        row = deck.read(self.out / "audit.json")["slides"][2]
+        self.assertEqual(row["response_s"], 11)
+        self.assertEqual(row["action_s"], 0)
+        for turn in turns:
+            self.assertIn(turn["prompt"], row["speech"])
+            self.assertNotIn(turn["expected"], row["speech"])
+            self.assertIn(turn["fallback"], row["speech"])
+            for name in ("deck.html", "speaker-pack.md"):
+                result = (self.out / name).read_text(encoding="utf-8")
+                for key in ("prompt", "expected", "fallback"):
+                    self.assertIn(turn[key], result)
+        if importlib.util.find_spec("pptx"):
+            self.cli("--pptx")
+            with ZipFile(self.out / "deck.pptx") as z:
+                notes = z.read("ppt/notesSlides/notesSlide3.xml").decode()
+                self.assertIn(turns[1]["fallback"], notes)
+                self.assertIn(turns[0]["expected"], notes)
+        page["seconds"] = 35
+        self.assertIn("exceed page budget", self.cli(ok=False))
+        page["seconds"] = 55
+        for key in ("expected", "fallback", "prompt", "wait_s"):
+            with self.subTest(key=key):
+                value = turns[1].pop(key)
+                self.cli(ok=False)
+                turns[1][key] = value
+        for level in ("none", "rhetorical"):
+            self.d["interaction_level"] = level
+            self.assertIn("interaction_level real", self.cli(ok=False))
+
     def test_presets(self):
         for name in styles.PRESETS:
             for variant in ["light", "dark", "print"]:
