@@ -37,6 +37,10 @@ Reviewer and context ___ · timed exposure or untimed review ___ · materials sh
 Approved spine ___ · sample decision ___ · contact sheet revision ___ · unresolved personal stories ___
 Recall by section ___ · difficult question and appendix return tested ___ · shortened route tested ___
 
-| ID | Before → after | Time delta | Related outputs and transitions retested |
-|---|---|---:|---|
-| | | | |
+Original revision ___ · locked fonts, color roles, master and layout patterns ___
+Approved scope and any explicit design exceptions ___ · before/after contact sheet ___
+Unchanged IDs checked for drift ___ · unexplained changes or missing renders ___
+
+| ID | Before → after | Reason | Time delta | Related outputs and transitions retested |
+|---|---|---|---:|---|
+| | | | | |

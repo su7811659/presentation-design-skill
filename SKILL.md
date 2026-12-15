@@ -7,9 +7,17 @@ description: Co-create, render, rehearse, revise or review presentations, includ
 
 Preserve the requested output format, working interactions, audience and scope. For a critique, report findings. For a revision, change the requested artifacts and check related copies. Use the audience's language for all visible text and speech.
 
+## Revise existing decks incrementally
+
+Default to an incremental revision for **every existing deck**, even when many pages need corrections. A new visual style, structural reorganization or full rewrite requires explicit user approval for that change. A request to improve content or readability alone authorizes none of those. Propose content fixes separately from optional design changes. Proceed with the requested fixes in the existing style.
+
+1. **Before editing**, save the original, render a baseline and [extract the existing style](references/ingestion.md). Lock the actual fonts and size hierarchy, color roles, master, grid, spacing and recurring layout patterns. Check direct formatting against the theme. Preserve the original design even if it differs from a built-in preset.
+2. Edit the existing source or a faithful copy. Preserve IDs, order, page count, interactions and unaffected pages. Update only requested content and directly dependent charts, notes and exports. If an adapter would discard the original design, use a format-preserving editor. Obtain approval before any necessary change outside the agreed scope.
+3. **Deliver every revision with a before/after contact sheet and a [page-by-page diff](templates/review-report.md)** keyed by stable ID. Compare matching views at the same scale, include affected neighbors and check for drift elsewhere. Record what changed, why, timing and dependent copies. Group unchanged IDs. For approved moves or deletions, align by ID and label missing sides. If rendering is blocked, provide the diff, identify the missing comparison and keep visual verification open.
+
 ## Start with the speaker
 
-For a new deck or a story rebuild, follow [collaboration](references/collaboration.md) first. Select quick, standard (default) or deep, infer the brief and type, and return one assumption card with competing conclusion-first spines. **Wait for the human to choose or confirm the claim and section order before making any slides**, even in quick mode. An explicitly approved spine in the brief counts. Never treat silence, a deadline or a saved style as approval. If the claim or recommendation changes materially, reopen that decision.
+For a new deck or an explicitly authorized story rebuild, follow [collaboration](references/collaboration.md) first. Select quick, standard (default) or deep, infer the brief and type, and return one assumption card with competing conclusion-first spines. **Wait for the human to choose or confirm the claim and section order before making any slides**, even in quick mode. An explicitly approved spine in the brief counts. Never treat silence, a deadline or a saved style as approval. If the claim or recommendation changes materially, reopen that decision.
 
 After approval, compare the same content in three styles, edit the timed storyboard, then compare three representative slides before scaling up. Show a contact sheet before locking the full deck. Use the mode's batching rules. For live work deliver the [speaker pack](templates/speaker-pack.md) alongside the requested files and run the rehearsal loop. Mark unfilled personal stories, untested timing and missing independent checks explicitly.
 

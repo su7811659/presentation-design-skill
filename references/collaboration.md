@@ -49,6 +49,6 @@ At each human stop give concrete options, a default and the consequence. Wait fo
 
 ## Revision and memory
 
-“P26 太擠” → compare moving the second example to A04 with splitting P26 and P26b. “P36 結論太強” → check the ledger and narrow both title and speech to the observed population. Report affected IDs, before → after, seconds changed, and checks repeated. Rebuild derived copies, adjacent transitions, index, cuts, notes and Q&A as needed. Avoid unrelated edits.
+“P26 太擠” → shorten the second example within the locked layout. Offer a split or appendix move separately if needed and wait for approval before changing the structure. “P36 結論太強” → check the ledger and narrow both title and speech to the observed population. Report affected IDs, before → after, seconds changed, and checks repeated. Synchronize only affected copies and check adjacent transitions, index, cuts, notes and Q&A. Attach a [before/after contact sheet](production.md#rendered-qa) with the diff. Avoid unrelated edits.
 
 Update project-local `taste-profile.md` with actual selections, rejected page types, density, scope and exceptions. Separate a one-off brand mandate from preference. Reuse matches as defaults and collapse redundant comparisons. Never skip the story decision. Keep evidence, personal anecdotes and confidential assets out of this file. Do not export it across projects without permission.

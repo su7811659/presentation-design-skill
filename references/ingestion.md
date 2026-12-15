@@ -12,7 +12,11 @@ Run `python3 scripts/inspect-style.py input.pptx > observations.json` in a priva
 - **HTML or CSS** — use an authorized local stylesheet or saved page. The helper lists variables, literal color candidates, type, radius and shadow declarations in CSS, style blocks and inline styles. Check cascade, linked styles, computed values and responsive overrides separately. Drop UI states and decorative colors. Enlarge type by role, increase margins and reduce simultaneous objects.
 - **PNG, JPG or WebP** — Pillow reports common pixel colors only. Label the entire card **推測**. Confirm type, canvas, accent, relative margins and layout rhythm visually. Never claim exact master recovery.
 
-## Confirm and reuse
+## Preserve an existing deck
+
+For revisions, keep a separate baseline render and record the effective fonts, color roles, margins, master and layout patterns before editing. Keep exceptions and overrides in place. Reuse the existing source without converting it to a preset. Compare the edited export to the baseline with the same renderer, font set and size. For example, run `python3 scripts/contact-sheet.py after.pdf --compare before.pdf --out review` for aligned pages. The left column is the original. If approved edits changed page order or count, pair matched IDs first and show unmatched original or added pages separately.
+
+## Confirm and reuse for a new design
 
 Give the human a concise table of observed value, source location, proposed slide token, hard constraint or extensible choice, confidence and fallback. Include allowed layout names and rejected variations. `fc-match` reports a system match where available, not proof of actual glyph use. Compare rendered fonts and note changed character widths.
 
