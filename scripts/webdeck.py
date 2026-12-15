@@ -1,0 +1,116 @@
+"""Render escaped content as static, offline slides. No data is executed as JS."""
+
+from html import escape as esc
+from pathlib import Path
+from string import Template
+
+TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
+
+
+def variables(t):
+    units = {
+        k: f"{t[k] / 9.6:g}cqw"
+        for k in ("body", "title", "display", "label", "margin", "radius", "shadow")
+    }
+    colors = {k: "#" + t[k] for k in ("canvas", "accent", "text")}
+    css = dict(
+        **units,
+        **colors,
+        font=f'"{t["font"]}","{t["cjk"]}",sans-serif',
+        motion=f"{t['motion']}ms",
+        columns=t["columns"],
+    )
+    return esc(";".join(f"--{k}:{v}" for k, v in css.items()))
+
+
+def frame(s, r, t, route):
+    layout = s["layout"]
+    lines = [esc(x) for x in s["body"]]
+    body = "".join(f"<p>{line}</p>" for line in lines)
+    if layout == "code-walkthrough":
+        body = "<pre><code>" + "\n".join(lines) + "</code></pre>"
+    elif layout == "timeline":
+        body = "<ol>" + "".join(f"<li>{line}</li>" for line in lines) + "</ol>"
+    if r["metrics"]:
+        bars = []
+        for m in r["metrics"]:
+            label = esc(m["label"])
+            bar = ""
+            if m["kind"] == "share":
+                width = m["count"] * 100 / m["n"]
+                bar = f'<i><b style="width:{width}%"></b></i>'
+            else:
+                diffs = [old - new for _, old, new in m["pairs"]]
+                peak = max(map(abs, diffs)) or 1
+                dots = []
+                for (key, _, _), v in zip(m["pairs"], diffs):
+                    dots.append(
+                        f'<span>{esc(str(key))} {v:+g}<i><b style="left:{50 + 46 * v / peak}%"></b></i></span>'
+                    )
+                bar = '<div class="dots">' + "".join(dots) + "</div>"
+            bars.append(f'<div class="bar">{label}{bar}</div>')
+        alt = esc(s["alt"])
+        body = f'<figure role="img" aria-label="{alt}">' + "".join(bars) + "</figure>" + body
+    sources = list(dict.fromkeys(esc(m["source"]) for m in r["metrics"]))
+    source = " · ".join(sources)
+    return f'''<div class="frame" style="{variables(t)}">
+<section class="slide {layout} {t["family"]}">
+<header>{esc(s["section"])}<span>{route}</span></header>
+<div class="content"><h2>{esc(s["takeaway"])}</h2><div class="body">{body}</div></div>
+<footer><span>{source}</span><strong>{s["id"]}</strong></footer>
+</section></div>'''
+
+
+def slide(s, r, t, route):
+    table = ""
+    if r["metrics"]:
+        cells = []
+        for m in r["metrics"]:
+            cells.append(f"<tr><th>{esc(m['scope'])}</th><td>{esc(m['label'])}</td></tr>")
+            for key, old, new in m.get("pairs", []):
+                cells.append(
+                    f"<tr><th>{esc(str(key))}</th><td>{old} → {new} ({old - new:+g})</td></tr>"
+                )
+        table = f"<table><caption>{esc(s['alt'])}</caption>" + "".join(cells) + "</table>"
+    evidence = esc(s.get("evidence", ""))
+    details = (
+        f"<details><summary>＋ {s['id']}</summary>{table}{evidence}</details>"
+        if table or evidence
+        else ""
+    )
+    n = s.get("notes", {})
+    cue = f"〔{n['point']} · {n['pause_s']} s〕"
+    notes = "".join(f"<p>{esc(line)}</p>" for line in (n["open"], n["say"], cue, n["bridge"]))
+    return f'''<article id="{s["id"]}" data-role="{s["role"]}" data-seconds="{r["planned_s"]}" tabindex="-1">
+{frame(s, r, t, route)}
+{details}<aside>{notes}</aside></article>'''
+
+
+def page(d, content, mode):
+    return Template((TEMPLATES / "deck.html").read_text(encoding="utf-8")).substitute(
+        lang=esc(d.get("lang", "zh-TW")),
+        title=esc(d["title"]),
+        content=content,
+        mode=mode,
+        css=(TEMPLATES / "deck.css").read_text(encoding="utf-8"),
+        js=(TEMPLATES / "deck.js").read_text(encoding="utf-8") if mode == "live" else "",
+    )
+
+
+def gallery(d, previews):
+    items = []
+    for t, s, r in previews:
+        preview = frame(s, r, t, t["preset"])
+        items.append(f"<div><h2>{t['preset']} · {s['id']}</h2>{preview}</div>")
+    return page(d, "".join(items), "gallery")
+
+
+def render(d, t, rows):
+    total = sum(s["role"] == "main" for s in rows)
+    index = 0
+    pages = []
+    for s, r in zip(d["slides"], rows):
+        index += s["role"] == "main"
+        route = f"{index} / {total}" if s["role"] == "main" else "＋"
+        pages.append(slide(s, r, t, route))
+    return page(d, "".join(pages), "live")

@@ -1,8 +1,8 @@
 # Presentation Design Skill
 
-A reusable agent skill for creating professional slide decks and improving existing ones. The aim is to close the gap between a technically functioning deck and a visually persuasive, comprehensible presentation.
+先讓講者選定主張與段落順序，再比較實際畫面、安排時間、製作簡報。交付時附上能唸出口的講稿、縮時接話和問答索引。講者可以離線彩排，下載逐頁時間，再回來修正卡住的段落。
 
-先確認聽眾要做什麼決定、能講幾分鐘，再安排主講與附錄。數據頁會核對分母、每次差異和結果波動。交付前分開檢查畫面、講稿、操作和獨立審查的結果。
+A presentation skill for planning a story with the speaker, producing editable slides and rehearsing the result. Existing decks can enter directly at review, rehearsal or a scoped revision.
 
 ## Use
 
@@ -12,25 +12,34 @@ Example request
 
 > Use presentation-design-skill to revise a technical talk for 20 minutes including 3 minutes of Q&A. Keep real code and the existing interactions. Show the task, what changed per run and how often it improved. Write the script in Traditional Chinese. Move lookup material to an appendix. Report what you measured and what still needs a rehearsal.
 
-## Start here
+## From brief to rehearsal
 
-[SKILL.md](SKILL.md) routes each task to the relevant references. Start a live talk with the [storyboard](templates/storyboard.md). Use the [language guide](references/plain-language.md) for titles, chart labels and speech. For comparison slides use the [number guide](references/quantitative-communication.md) and [metric ledger](templates/metric-ledger.md). Capture scope, failures, estimates and independent observations in the [review report](templates/review-report.md).
+1. Start with [SKILL.md](SKILL.md) and the [collaboration stops](references/collaboration.md). Choose quick, standard or deep research. The human confirms a claim and section order before page production.
+2. Select the [audience outcome](references/types.md), [preview styles](references/styles.md) and edit a [timed storyboard](templates/storyboard.md). Use [local inspection](references/ingestion.md) for brand inputs.
+3. Compare samples, build from [one spec](references/production.md), check the whole sequence and use the [speaker pack](templates/speaker-pack.md). Keep [review evidence](templates/review-report.md) and [taste preferences](templates/taste-profile.md) in the project.
+
+## Try the synthetic example
+
+Run from the skill root with Python 3.9 or newer. These commands use a fictional library staffing decision. For a real talk, follow the human checkpoints between commands.
+
+```sh
+python3 -B scripts/deck.py examples/deck.json --out work --preview P02 --styles swiss editorial technical
+python3 -B scripts/deck.py examples/deck.json --out work --samples P01 P02 P03
+python3 -B scripts/deck.py examples/deck.json --out work
+```
+
+Open `work/gallery.html`, `work/samples.html` and `work/deck.html` locally. Press P for presenter view, I for search, Esc to return and R for reading. The full build also writes the speaker pack, resolved tokens and audit plan. Add `--pptx` with python-pptx installed. See [production](references/production.md) for optional PDF, handout, QA and timed-run commands. Never distribute internal notes or ledger data without checking the output.
 
 ## Checks and evaluation
 
-The optional [audit helper](references/audit.md) checks a structured plan. It does not open a deck automatically. Run from the repository root with Python 3.9 or newer.
-
 ```sh
-python3 scripts/audit-talk.py evals/valid.json
+python3 -B scripts/audit-talk.py evals/valid.json
 python3 -B -m unittest discover -s evals -p 'test_*.py'
+node evals/layout.cjs
+node evals/deck.cjs
 ```
 
-For HTML, see the [layout probe](references/interaction.md#checking-rendered-html). With Playwright and Chromium available, run `node evals/layout.cjs`. For a fresh-context test use the [synthetic talk and separate scoring guide](evals/review.md). Scripted checks do not establish visual comprehension.
-
-## Revision history
-
-- **0.2.0** — Live and reading routes, Traditional Chinese editing, quantitative comparison rules, metric ledger, accessible fallbacks, independent review and regression cases.
-- **Earlier revisions** — Original presentation workflow, visual grounding and community evidence review.
+PowerPoint tests require python-pptx. Browser tests require Playwright with Chromium. Use [blind workflow exercises](evals/collaboration.md) and the [technical pilot](evals/review.md) separately from scripted checks. See the [change history](CHANGELOG.md) and [MIT license](LICENSE).
 
 ## Design references
 

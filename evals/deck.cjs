@@ -1,0 +1,82 @@
+// Exercise a generated deck from disk with networking disabled.
+const { chromium } = require('playwright');
+const { execFileSync } = require('node:child_process');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+const os = require('node:os');
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'deck-'));
+  const browser = await chromium.launch();
+  const errors = [];
+  try {
+    const build = (...flags) => execFileSync('python3',['-B','scripts/deck.py','examples/deck.json','--out',dir,...flags],
+      {cwd:path.resolve(__dirname,'..')});
+    build();
+    const page = await browser.newPage({offline:true,reducedMotion:'reduce'});
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(pathToFileURL(path.join(dir,'deck.html')).href);
+    const key = name => page.keyboard.press(name);
+    const id = () => page.locator('article:visible').getAttribute('id');
+    assert.equal(await id(),'P01');
+    const popup = page.waitForEvent('popup');
+    await key('p');
+    const presenter = await popup;
+    presenter.on('pageerror', e => errors.push(e.message));
+    assert.equal(await presenter.locator('.screens .slide').count(),2);
+    await presenter.click('#timer');
+    await key('PageDown');
+    assert.equal(await id(),'P02');
+    assert.match(await presenter.locator('aside').innerText(),/八個人/);
+    await presenter.fill('input','求助者也算');
+    await presenter.click('.choices button');
+    assert.equal(await id(),'A01');
+    assert.match(await presenter.locator('output').innerText(),/附錄暫停/);
+    await presenter.keyboard.press('Escape');
+    assert.equal(await id(),'P02');
+    await presenter.click('#timer');
+    const download = presenter.waitForEvent('download');
+    await presenter.click('#export');
+    const file = path.join(dir,'run.json');
+    await (await download).saveAs(file);
+    const {seconds} = JSON.parse(fs.readFileSync(file,'utf8'));
+    assert.deepEqual(Object.keys(seconds),['P01','P02']);
+    build('--run',file);
+    assert.match(fs.readFileSync(path.join(dir,'speaker-pack.md'),'utf8'),/尚未完整/);
+    await key('i');
+    await page.fill('dialog input','P04');
+    await key('ArrowRight');
+    assert.equal(await id(),'P02');
+    await page.click('#results button');
+    await key('PageDown');
+    assert.equal(await id(),'P04');
+    await key('PageUp');
+    assert.equal(await id(),'P03');
+    await key('d');
+    assert.ok(await page.isVisible('canvas'));
+    await page.mouse.move(100,150);
+    await page.mouse.down();
+    await page.mouse.move(160,170);
+    await page.mouse.up();
+    await key('c');
+    await key('b');
+    assert.ok(await page.locator('body.black').count());
+    await key('b');
+    assert.equal(await id(),'P03');
+    await key('r');
+    await page.setViewportSize({width:390,height:844});
+    assert.equal(await page.locator('article:visible').count(),5);
+    await page.click('summary');
+    assert.match(await page.locator('table').innerText(),/8\/12/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await key('r');
+    assert.equal(await page.locator('article:visible').count(),1);
+    assert.deepEqual(errors,[]);
+    console.log('Offline navigation, presenter, rehearsal export and mobile reading passed');
+  } finally {
+    await browser.close();
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
+})();

@@ -1,0 +1,17 @@
+# Changes
+
+## Unreleased
+
+- Added story approval before production, three collaboration modes, outcome-based routing for twelve talk types and local preference records.
+- Added a speaker pack, rehearsal timing import and export, cut and Q&A validation, recall practice and an independent review gate.
+- Added named layouts, preset variants, style comparisons, local template inspection and contrast checks.
+- Added a JSON compiler for offline HTML, editable PowerPoint with notes, ledger charts and audit inputs. Added print, handout, screenshot and contact sheet tools.
+- Added synthetic examples, behavioral cases, Python and offline browser tests. Adopted the MIT license.
+
+## 0.2.0
+
+Live and reading routes, Traditional Chinese editing, quantitative comparison rules, metric ledger, accessible fallbacks, independent review and regression cases.
+
+## Earlier revisions
+
+Original presentation workflow, visual grounding and community evidence review.

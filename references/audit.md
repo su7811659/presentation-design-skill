@@ -1,6 +1,6 @@
 # Optional live talk audit
 
-Use the [storyboard](../templates/storyboard.md) and [metric ledger](../templates/metric-ledger.md) as the source of truth. This helper checks a structured export, with no network or dependencies. Use equivalent manual checks for unsupported statistics, languages and reading-only decks. Do not alter a user's visible copy just to fit the parser.
+For a [spec build](production.md), edit the deck JSON and regenerate the audit input. For an existing deck, reconcile the [storyboard](../templates/storyboard.md) and [metric ledger](../templates/metric-ledger.md) against the render. This helper checks a structured export, with no network or dependencies. Use equivalent manual checks for unsupported statistics, languages and reading-only decks. Do not alter a user's visible copy just to fit the parser.
 
 From the skill root, run with Python 3.9 or newer.
 

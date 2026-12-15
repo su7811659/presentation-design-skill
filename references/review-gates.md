@@ -60,3 +60,7 @@ For a full presentation review, plan a fresh first-impression pass separately fr
 - Block delivery as a final design when factual errors, unreadable content, dominant repetitive layout, broken primary controls or missing requested content remain. If user requests a draft/review version, label it as such and identify blockers.
 - If a pass cannot be performed due to tools or time, state the exact gap. Never claim physical projection, independent review, or font availability on an untested device.
 - Record revisions and justified tradeoffs. Present files, concise change summary and actual test scope. See `../templates/review-report.md`.
+
+## Full builds
+
+Check the [approval record and rehearsal loop](collaboration.md) before marking a new talk ready. Compare the accepted spine, speaker pack and visible route after every material cut. Unresolved personal experiences, skipped human decisions or a missing independent pass keep the build at review-draft status. A scoped edit or critique does not require rebuilding a talk. Record the actual coverage.

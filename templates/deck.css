@@ -1,0 +1,90 @@
+*{box-sizing:border-box}
+body{margin:0;background:#10151b;color:white;font:16px/1.45 system-ui,sans-serif}
+[hidden],aside,details,.gallery nav{display:none!important}
+button,input{font:inherit;padding:.4em .7em;border:1px solid #82919f;border-radius:.3em;color:inherit;background:transparent}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#325878;color:white}
+:focus-visible{outline:3px solid #e97824;outline-offset:2px}
+nav{position:fixed;bottom:0;left:0;width:100%;overflow:auto;white-space:nowrap;padding:6px;background:#10151b;z-index:5;text-align:center}
+dialog{width:min(92vw,700px);background:#fff;color:#151f28;border:0}
+dialog::backdrop{background:#0009}dialog form{float:right}input{width:80%;margin-bottom:1em}
+#results button,.choices button{margin:.25em 0;width:100%;text-align:left}
+.live main{height:calc(100dvh - 56px);display:grid;place-items:center}
+.live article{width:min(100vw, (100dvh - 56px)*16/9);outline:none}
+.frame{width:100%;aspect-ratio:16/9;container-type:inline-size}
+.slide{background:var(--canvas);color:var(--text);font:var(--body)/1.35 var(--font);
+  padding:3.6cqw var(--margin);width:100%;height:100%;display:grid;grid-template-rows:auto 1fr auto;
+  overflow:hidden;overflow-wrap:anywhere;line-break:strict}
+header,footer{display:flex;justify-content:space-between;gap:2cqw;align-items:center;font-size:var(--label)}
+header{color:var(--accent);font-weight:bold;border-top:.32cqw solid;padding-top:1cqw}
+footer strong{color:var(--accent);white-space:nowrap}
+.content{align-self:center;min-width:0;padding-block:1cqw}
+.slide h2{font-size:var(--title);line-height:1.23;margin:0 0 2.4cqw;text-wrap:balance;letter-spacing:-.018em}
+.slide p{margin:.45em 0}.slide p:last-child{margin-bottom:0}
+.cover h2,.closing h2{font-size:var(--display)}
+.cover h2{max-width:94%}.cover .body,.closing .body{color:var(--accent)}
+.closing .content{text-align:center}.closing header{border:0}
+.statement .content{border-left:1cqw solid var(--accent);padding-left:4cqw}
+.comparison .body{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.comparison p,pre{margin:0;border:solid .18cqw var(--accent);padding:1.5cqw;border-radius:var(--radius);
+  box-shadow:var(--shadow) var(--shadow) 0 var(--accent)}
+pre{font:1em/1.28 "DejaVu Sans Mono",monospace;white-space:pre-wrap}
+ol{display:flex;list-style:none;margin:0;padding:0;gap:2cqw;counter-reset:stage}
+li{flex:1;counter-increment:stage}li:before{display:block;content:counter(stage,decimal-leading-zero);
+  color:var(--accent);font-size:var(--title);border-bottom:.25cqw solid;margin-bottom:1cqw}
+figure{margin:0}.bar{margin:1.25cqw 0;font-weight:bold;font-variant-numeric:tabular-nums}
+.bar i{display:block;margin-top:.42cqw;background:color-mix(in srgb,var(--text) 12%,transparent)}
+.bar b{display:block;background:var(--accent);height:1.16cqw;border-radius:var(--radius)}
+.kpi .bar{font-size:var(--title);color:var(--accent)}
+.data-headline p,.kpi p{margin-top:1.6cqw}
+.gallery main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:2vw;padding:2vw}
+.gallery h2:not(.slide h2){font-size:1rem}
+.reading main{max-width:960px;margin:auto;padding-bottom:70px}
+.reading article{margin-bottom:3em}
+.reading aside,.reading details{display:block!important;margin:1em}
+aside p:nth-child(3){font-style:italic;opacity:.85}
+summary{cursor:pointer}th,td{padding:.5em;border-bottom:1px solid;text-align:left}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.black::after{content:"";position:fixed;inset:0;background:black;z-index:10}
+.screens{display:grid;grid-template-columns:3fr 2fr;gap:2vw}
+.console{padding:1em}.console aside{display:block!important;font-size:1.5rem}
+.console output{display:block;font: bold 1.5rem monospace;margin:.5em 0}
+@media(prefers-reduced-motion:no-preference){
+.live .slide{animation:enter var(--motion) ease-out}
+@keyframes enter{from{opacity:.7}to{opacity:1}}
+}
+@media(max-width:700px){
+.reading .frame{aspect-ratio:auto}.reading .slide{display:block;overflow:visible;padding:1em;font-size:18px}
+.reading .slide h2,.reading .bar,.reading li:before{font-size:24px}
+.reading header,.reading footer{font-size:16px}.reading ol,.reading .comparison .body{display:block}
+.reading p,.reading li,.reading footer,.reading .content{margin-top:1em}
+nav{text-align:left}
+}
+@page{size:960pt 540pt;margin:0}
+@media print{
+body{background:white;color:black;print-color-adjust:exact}
+nav,dialog,canvas,.black::after{display:none!important}
+.live main,.reading main{display:block;height:auto;max-width:none;padding:0}
+.live article,.live article[hidden],.reading article{display:block!important;width:100%;break-before:page;margin:0}
+article:first-child{break-before:auto!important}
+.slide{animation:none!important}
+.reading aside,.reading details{margin:10pt;font-size:14pt}
+.reading .frame{width:77%;margin:auto}
+}
+.slide p{white-space:pre-line}
+.dots{display:grid;grid-template-columns:1fr 1fr;gap:1cqw 2cqw;font-size:var(--label);margin-top:1cqw}
+.dots span{display:grid;grid-template-columns:1fr 2fr;align-items:center}
+.dots i{position:relative;background:transparent;border-bottom:.1cqw solid}
+.dots i:before{content:"";position:absolute;left:50%;height:100%;border-left:.12cqw solid}
+.dots b{position:relative;width:1.16cqw;border-radius:50%;transform:translateX(-50%)}
+.editorial header{border-top:0;border-bottom:.14cqw solid;padding:0 0 .85cqw}
+.editorial .content{display:grid;grid-template-columns:4fr 6fr;align-items:start;gap:4cqw}
+.editorial.cover .content,.editorial.code-walkthrough .content,.editorial.comparison .content,
+.editorial.closing .content,.editorial.timeline .content{display:block}
+.editorial h2{color:var(--accent)}
+.technical header{border-top:0;border-left:.6cqw solid;padding:0 0 0 1.2cqw}
+.technical .bar:not(:has(.dots)){display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:2cqw}
+.technical .bar i{margin:0}.technical .dots{grid-column:1/-1}
+.soft header,.expressive header{border:0}
+.soft .content,.expressive .content{border-radius:var(--radius);box-shadow:var(--shadow) var(--shadow) var(--accent);
+ border:.2cqw solid var(--accent);padding:3cqw}
+@media(max-width:700px){.reading .content,.reading .bar{display:block}}

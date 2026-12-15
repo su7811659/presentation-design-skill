@@ -31,3 +31,9 @@ Link the [metric ledger](metric-ledger.md) for numbers. For community work, atta
 | ID | Visual evidence and purpose | Source URL / version | Crop and labels | Permission and privacy | Offline and print fallback |
 |---|---|---|---|---|---|
 | | | | | | |
+
+## Decisions
+
+Mode ___ · primary outcome and secondary evidence ___ · approved claim and order ___ · version ___
+Selected style and sample IDs ___ · full vs shorter route ___ · next comparison ___
+Transfer accepted rows to the [deck spec](../references/production.md) and derive timing, notes and exports there.

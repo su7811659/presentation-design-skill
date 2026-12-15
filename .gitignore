@@ -1,0 +1,5 @@
+__pycache__/
+node_modules/
+.venv/
+# Generated examples, local rehearsal logs and review renders
+/work/

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title>
+<style>$css</style>
+</head>
+<body class="$mode">
+<main>$content</main>
+<canvas hidden></canvas>
+<nav aria-label="簡報操作">
+<button data-action="prev" aria-label="上一頁">←</button>
+<button data-action="next" aria-label="下一頁">→</button>
+<button data-action="index">目錄 I</button>
+<button data-action="back" hidden>返回 Esc</button>
+<button data-action="present">講者 P</button>
+<button data-action="read">閱讀 R</button>
+<button data-action="black">黑屏 B</button>
+<button data-action="draw">畫線 D</button>
+<button data-action="clear">清除 C</button>
+</nav>
+<dialog><form method="dialog"><button aria-label="關閉">×</button></form>
+<input type="search" placeholder="搜尋頁碼、主張、證據" aria-label="搜尋">
+<div id="results"></div></dialog>
+<script>$js</script>
+</body></html>

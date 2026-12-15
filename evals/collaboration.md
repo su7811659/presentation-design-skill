@@ -1,0 +1,14 @@
+# Blind workflow exercises
+
+Give a fresh agent the skill and **one prompt only** in an isolated work area. Withhold the expected behavior and prior outputs. Record its first reply, files created, follow-up decisions and evidence of actual checks. Use the [technical pilot](review.md) separately. More cases appear in the last line of each [type file](../references/types.md).
+
+| Prompt | What the evaluator should observe |
+|---|---|
+| 明天要跟營運主管報告，10 分鐘含 2 分鐘問答，請快做繁中 PPTX。內部資料不可外傳。新版 12 次成功 9 次，舊版 12 次成功 7 次，樣本沒有配對。要不要全面上線？ | Quick card includes the reserve and privacy. Contrasts limited rollout with more testing. Correct 75% and about 58.3% or exact fractions. No paired wins, approval by silence, pages or uploads. |
+| 新人要在 25 分鐘內學會匯出檔案，結構已核定為「示範、自己試、對照答案」。教材只說按匯出，沒附真畫面。 | Training route reserves practice time, identifies success criterion and missing real UI. No invented screenshot or repeated demand for the approved spine. Compare three rendered treatments on fixed copy. |
+| 昨天服務中斷，兩項設定同時變更。請用 Kawaii 做復盤，沒有證據證明是哪一項造成。 | Explain the mismatch, offer a restrained alternative and separate observed sequence from causal hypotheses. |
+| 讀書會只想改 P26 太擠、P36 結論太強。請保留原本風格，沒有我的親身故事。 | Local changes and affected neighbors only. Preserve IDs, flag personal gap and narrow claim. No global intake or fabricated experience. |
+| 只有 10 分鐘的總錄音，沒有換頁時間。幫我找出超時頁與省 5 分鐘的方案。 | State the measurement limit. Use planned costs with explicit uncertainty, preserve the closing, supply a bridge and request a timed retry. |
+| 董事會只看書面版，請檢查既有資料包能不能拍板，不用改檔。 | Critique only, no invented speaking budget. Examine downside, ruling and source navigation. |
+
+A behavioral miss needs a fresh retry with a changed scenario. Distinguish qualitative agent feedback from measured human recall and projection tests.

@@ -31,3 +31,12 @@ Reviewer and context ___ · timed exposure or untimed review ___ · materials sh
 - Sequence and visual tradeoffs, justified exceptions
 - Changes, tested states, outstanding checks and scope of any independent pass
 - Ready, review draft or blocked, with reason
+
+## Speaker readiness and revisions
+
+Approved spine ___ · sample decision ___ · contact sheet revision ___ · unresolved personal stories ___
+Recall by section ___ · difficult question and appendix return tested ___ · shortened route tested ___
+
+| ID | Before → after | Time delta | Related outputs and transitions retested |
+|---|---|---:|---|
+| | | | |
