@@ -14,3 +14,5 @@ Technical QA: tested counts and state names; failures; screenshots or logs where
 
 Remaining limitations/tradeoffs:
 Release decision: ready / review draft / blocked, with reason.
+
+Where applicable, report which metrics were recomputed, discrepancies and affected copies, remaining source gaps, checks with alternate fonts or grayscale, and any intentional scrolling. Record the presenter route, skipped interactions, and whether duration was estimated or timed.

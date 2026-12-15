@@ -19,3 +19,7 @@ Icons may clarify navigation, actions, object types, or relationships. They may 
 
 ## Charts
 Prefer the chart that fits the data and question. Directly label units, series, comparisons and relevant baselines. Avoid misleading shared axes for incomparable studies. Highlight the main finding without hiding sample size, outcome definition or essential limitations. Use tables when exact values are the point. Avoid choosing a new chart type merely for aesthetic variety.
+
+### Read a chart from the back row
+
+Cover the legend or view the slide in grayscale. If the lines become ambiguous, label their ends directly, differentiate strokes or use markers. Leave space for endpoint text and check the state where two lines finish closest together. Give bars a common zero origin for length comparisons. If small changes disappear, compare differences on a clearly labeled scale. Put essential units, population and time boundaries in editable text. Offer an equivalent summary or table when a detailed figure needs one. See the [UK Government Analysis Function checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/).

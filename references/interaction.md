@@ -12,3 +12,21 @@ Interaction should support a speaker's narrative, not require the audience to di
 | Dense method details | Expand a clearly named region below the main visual | Preserve the main composition while enabling detail |
 
 Avoid generic “learn more” drawers that appear on every slide, controls that only change an explanatory sentence, gratuitous animations, and hidden critical caveats. Do not add interaction to covers, transitions or conclusions by default. Use controls that are discoverable, accessible via keyboard, and do not hijack navigation. Test reset/state persistence, expanded scrolling, focus, speaker view and layout for every important state. Distinguish slide-level navigation and within-slide action. Keep interaction labels concise; don't make the deck look like a dashboard. For PPTX, use only interactions supported by the target format; do not pretend a live web demo works in a static file.
+
+## Checking rendered HTML
+
+After adding or moving slides, check every jump into and back out of the sequence. Prefer stable slide identifiers over numeric offsets. Confirm the footer, deep link, outline, presenter notes and “next” cue agree. Test a real sequence such as filter → reset → advance → return. Preserve native keys on sliders, text fields and selects. Provide a way to leave the control and resume navigation.
+
+The optional [layout probe](../scripts/check-layout.js) checks text against the selected slide and nested clipping ancestors, including code blocks with a height limit. Evaluate it on a visible, settled slide. The following Node example assumes an existing Playwright page, with the current working directory at the skill root.
+
+```js
+const fs = require('node:fs');
+const probe = fs.readFileSync('scripts/check-layout.js', 'utf8');
+const options = { root: 'section.slide:not([hidden])' };
+const result = await page.evaluate(probe + '(' + JSON.stringify(options) + ')');
+console.log(result.checked, result.findings);
+```
+
+Adapt the selector to the deck. The probe reads the first match. Wait for transitions to finish and verify that the expected slide is active. Repeat at presentation size and a smaller size, then exercise alternate tabs and the longest labels. Set `ignore` to a CSS selector for an intentionally scrolling list only after checking it separately. The default tolerance is two viewport CSS pixels.
+
+Treat findings as review candidates. Inspect the rendering and ensure the number of checked text nodes makes sense. A zero count provides no coverage. This checks text rectangles against axis-aligned bounding boxes. It can miss overlaps, clipped images, canvases, cross-frame content and some SVG or rotated text. Scrollable or intentionally masked text can trigger findings. Test scrolling, overlays, contrast, off-screen slide placement, focus and keyboard behavior separately.

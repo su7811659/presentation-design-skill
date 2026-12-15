@@ -17,6 +17,8 @@ Example request:
 - `SKILL.md` — core workflow and quality gates
 - `references/visual-design.md` — typography, layout, color, imagery and icon decisions
 - `references/storytelling.md` — narrative, experiment explanation and evidence
+- [Technical talks](references/technical-talks.md) — evidence-led titles, metric checks, synthetic worked example, rehearsal and sources
+- [HTML layout probe](references/interaction.md#checking-rendered-html) — optional browser check for content clipped inside a slide
 - `references/asset-sourcing.md` — visual grounding, logos, screenshot capture, community evidence and provenance
 - `references/community-research.md` — public user feedback collection, classification, statistics, applicable scenarios, and comparison with own research
 - `references/interaction.md` — meaningful interactions for HTML presentations

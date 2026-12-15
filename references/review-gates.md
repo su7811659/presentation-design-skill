@@ -8,6 +8,8 @@ A build, a lint pass, a layout measurement, and a design review are different. A
 - Are all results traceable to sources, units and sample definitions? Are limitations visible at the point of interpretation? Are hypotheses presented as hypotheses?
 - Are tangents pruned and the ending sufficiently analytical before recommendations?
 
+For measured comparisons, [recalculate the material claims](technical-talks.md#audit-the-numbers). Check the visible scope, any change from the original measurement plan, and whether the conclusion survives a change of denominator.
+
 ## Gate B: visual review (inspect actual renderings)
 Render every slide, ideally at target presentation resolution and an alternate smaller one. Inspect each at full-slide size, then contact sheets (6–8 slides per sheet). Do not assess only HTML/CSS or only screenshots of selected slides.
 
@@ -25,6 +27,9 @@ Verify relevance and firsthand status against original context; deduplicate cros
 
 ## Gate C: engineering QA
 Check slide count, footer/page numbering, navigation, sources, speaker notes and transitions. Measure clipping and overflow of actual content, including headers, chart labels, interactive alternate states and expansion. Test keyboard navigation, slide index, reset, click and accessibility states, presenter sync and offline behavior where applicable. Test at common resolutions; do not claim exhaustive interaction coverage if only representative states were exercised. An intentional inline expansion may scroll, but the default view and critical limits should not be clipped.
+
+## Gate D — Rehearsal
+Read the title sequence and speak the handoffs. Follow the main route once with the controls a presenter will actually use. Skip an optional reveal, revisit an earlier slide and check the closing cue. Record where a statement depends on hidden evidence or a control steals focus. Label pacing as planned or timed.
 
 ## Release decision
 - Block delivery as a final design when factual errors, unreadable content, dominant repetitive layout, broken primary controls or missing requested content remain. If user requests a draft/review version, label it as such and identify blockers.
