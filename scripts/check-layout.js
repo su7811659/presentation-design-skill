@@ -19,6 +19,24 @@
     return style(el).visibility === 'visible' && el.getClientRects().length > 0;
   }
   const clips = /^(hidden|clip|scroll|auto)$/;
+  // Keep off-screen scroll content out of first-view counts, but still check clipping.
+  function intersects(el, rect) {
+    let left = Math.max(0, rect.left), right = Math.min(innerWidth, rect.right);
+    let top = Math.max(0, rect.top), bottom = Math.min(innerHeight, rect.bottom);
+    for (let box = el; box; box = box.parentElement) {
+      const css = style(box);
+      const x = box === slide || clips.test(css.overflowX);
+      const y = box === slide || clips.test(css.overflowY);
+      if (x || y) {
+        const r = box.getBoundingClientRect();
+        if (x) { left = Math.max(left, r.left); right = Math.min(right, r.right); }
+        if (y) { top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
+        if (right <= left || bottom <= top) return false;
+      }
+    }
+    return true;
+  }
+  const firstView = [];
   const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
   let checked = 0;
@@ -32,6 +50,7 @@
     const rects = [...range.getClientRects()].filter(r => r.width && r.height);
     if (!rects.length) continue;
     checked++;
+    if (rects.some(rect => intersects(el, rect))) firstView.push(text.data.trim());
     // Include the slide itself as a boundary even with overflow:visible.
     for (let box = el; box; box = box.parentElement) {
       const css = style(box);
@@ -60,5 +79,13 @@
       if (box === slide) break;
     }
   }
-  return {checked, findings};
+  // Report counts separately so tabs and disclosure buttons are not counted twice.
+  const inventory = {visible: firstView.join(' '), buttons: 0, tabs: 0, disclosures: 0};
+  for (const el of slide.querySelectorAll('button, [role="button"], [role="tab"], summary, [aria-expanded]')) {
+    if (!visible(el) || ![...el.getClientRects()].some(r => intersects(el, r))) continue;
+    if (el.matches('[role="tab"]')) inventory.tabs++;
+    else if (el.matches('summary, [aria-expanded]')) inventory.disclosures++;
+    else inventory.buttons++;
+  }
+  return {checked, findings, inventory, renderedText: slide.innerText};
 })

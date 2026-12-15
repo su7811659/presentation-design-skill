@@ -23,3 +23,9 @@ Prefer the chart that fits the data and question. Directly label units, series, 
 ### Read a chart from the back row
 
 Cover the legend or view the slide in grayscale. If the lines become ambiguous, label their ends directly, differentiate strokes or use markers. Leave space for endpoint text and check the state where two lines finish closest together. Give bars a common zero origin for length comparisons. If small changes disappear, compare differences on a clearly labeled scale. Put essential units, population and time boundaries in editable text. Offer an equivalent summary or table when a detailed figure needs one. See the [UK Government Analysis Function checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/).
+
+## Accessibility at presentation scale
+
+Use the [WCAG text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) as a minimum design target. Aim for at least 4.5:1 for normal text and 3:1 for large text (at least 18 pt regular or 14 pt bold, or equivalent). Use at least 3:1 against adjacent colors for [essential graphical objects and control indicators](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Measure actual foregrounds and backgrounds, including highlighted code, muted context and focus states. Check the weakest portion of gradients and image overlays. Projection may need stronger contrast.
+
+Pair color with text, patterns or shapes, then verify in grayscale. Check keyboard order and focus, meaningful alternatives for charts, document reading order and a static equivalent for interactions. Record actual tests and untested devices. Contrast alone cannot establish accessibility compliance.

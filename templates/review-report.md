@@ -1,18 +1,33 @@
-# Self Review
+# Review report
 
-Artifact/version:
-Render environment and resolutions:
-Review scope (all pages? actual rendered images? interactive states?):
+Artifact and revision ___ · audience and mode ___ · target resolution, device and fonts ___
 
-| Slide(s) | Gate | Observed issue | Correction | Re-render/retest evidence | Status |
-|---|---|---|---|---|---|
-| | | | | | Pass / Fail / Unverified |
+| Coverage | Inspected / total | Method and evidence | Pass / fail / unverified / N/A |
+|---|---|---|---|
+| Rendered slides and contact sheets | | | |
+| Vocabulary and spoken script | | | |
+| Percentage occurrences and [metric ledger](metric-ledger.md) rows | | | |
+| Main route, appendix, interactions and skipped demos | | | |
+| Contrast, keyboard, remote, offline and static export | | | |
+| Independent first impressions | | | |
 
-Sequence review: focal-point variety, visual rhythm, repeated icon positions, typography, consistency and audience comprehension.
+| Slide | Default visible Han / words | Buttons / tabs / disclosures | Actions required | Alias hits | Numeric scope or selection issue | Fix and retest |
+|---|---|---|---:|---|---|---|
+| | | | | | | |
 
-Technical QA: tested counts and state names; failures; screenshots or logs where possible. Do not inflate pass counts or claim tests not performed.
+Live budget ___ min, less reserves ___, speech ___, actions and waits ___, estimated total ___, actual timed run ___, optional cuts ___.
 
-Remaining limitations/tradeoffs:
-Release decision: ready / review draft / blocked, with reason.
+## Independent review
 
-Where applicable, report which metrics were recomputed, discrepancies and affected copies, remaining source gaps, checks with alternate fonts or grayscale, and any intentional scrolling. Record the presenter route, skipped interactions, and whether duration was estimated or timed.
+Reviewer and context ___ · timed exposure or untimed review ___ · materials shown ___
+
+| Slide | Intended takeaway kept back | First response | Mismatch | Fix and fresh retest |
+|---|---|---|---|---|
+| | | | | |
+
+## Decision
+
+- Blockers and evidence gaps
+- Sequence and visual tradeoffs, justified exceptions
+- Changes, tested states, outstanding checks and scope of any independent pass
+- Ready, review draft or blocked, with reason

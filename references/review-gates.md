@@ -31,6 +31,31 @@ Check slide count, footer/page numbering, navigation, sources, speaker notes and
 ## Gate D — Rehearsal
 Read the title sequence and speak the handoffs. Follow the main route once with the controls a presenter will actually use. Skip an optional reveal, revisit an earlier slide and check the closing cue. Record where a statement depends on hidden evidence or a control steals focus. Label pacing as planned or timed.
 
+## Measured checks for live slides
+
+Use a [review log](../templates/review-report.md). Inventory each default state separately from the appendix. Where appropriate use the [audit helper](audit.md) and verify the rendered page by eye.
+
+| Check | Record | Disposition |
+|---|---|---|
+| Page purpose | One spoken sentence and planned time per live page, role for every page | Fill gaps before signing off the route |
+| Visible density | Han characters, other words, buttons, tabs and disclosure controls by page | Inspect any live page above 100 Han characters, 50 words or 3 content controls. Adapt the thresholds to the format and justify exceptions. |
+| Vocabulary | Alias search hits by slide, first definitions and differing labels in notes | Fix ambiguous names and unexplained changes in scope |
+| Percentages | Every occurrence mapped to source, baseline, base, absolute effect and applicable per-unit effect | Block incorrect arithmetic or missing meaningful denominators. Document inapplicable conversions. |
+| Comparisons | Matched IDs, eligible attempts, failures, timing boundaries, outliers and win counts | Split incompatible rows. Block claims that hide reversals or confuse association and cause. |
+| Default view | Number of actions required for a conclusion or essential caveat | For a talk require zero. Supply a static alternative even for a planned demo. |
+| Selection | Featured examples, visible selection rule and population | Fix cherry-picking or claims about users based only on selected posts |
+| Timing | Speech, pauses, demo steps, reserve, planned slot and timed run if available | Trim a route over budget. Mark missing measurements unverified. |
+| Access | Measured contrast, keyboard and remote checks, print or PDF result | Fix inaccessible essentials. Distinguish tested devices from simulations. |
+
+## Independent first impression
+
+For a full presentation review, plan a fresh first-impression pass separately from the author’s own checks. Withhold the author’s rationale and answer key. Where authorized, use a separate agent with fresh context or a person unfamiliar with the deck. Do not send private materials externally without permission.
+
+1. Record the intended takeaway privately first. Provide only the audience, task and default renderings. Ask for the main point, first thing noticed and any confusing quantity after a brief exposure to each page. For an agenda ask for the route. For a comparison ask which option changed, in what direction and for whom.
+2. For a timed three-second test, actually limit exposure to three seconds and hide the slide before recording the response. Record coverage and method. An untimed agent review is a separate qualitative check. Never label it a timed human test.
+3. Compare answers with the intended takeaway after the first pass. Log wrong direction, missing denominator, unintended conclusion or distraction. Repair material mismatches and retest with a fresh view. Then supply source data for a separate factual check.
+4. If independent review is unavailable, report self-review only and leave independent status unverified. Deliver the requested work with the gap disclosed. A script, another prompt in the same conversation or the author's own checklist cannot confer independent approval.
+
 ## Release decision
 - Block delivery as a final design when factual errors, unreadable content, dominant repetitive layout, broken primary controls or missing requested content remain. If user requests a draft/review version, label it as such and identify blockers.
 - If a pass cannot be performed due to tools or time, state the exact gap. Never claim physical projection, independent review, or font availability on an untested device.

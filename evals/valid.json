@@ -1,0 +1,36 @@
+{
+  "slot_s": 90,
+  "reserve_s": 15,
+  "aliases": ["速度提升", "成效評估"],
+  "slides": [
+    {
+      "id": "export", "role": "main", "planned_s": 35,
+      "takeaway": "四次匯出中三次比較快，平均少等四秒。",
+      "visible": "匯出測試｜120 秒降至 104 秒。共省 16 秒（13.3%），平均省 4 秒，3/4 次比較快。",
+      "speech": "兩個版本都匯出同樣的四個檔案。新版平均每次少等四秒，其中三次更快，有一次慢了一秒。",
+      "buttons": 1, "tabs": 0, "disclosures": 0,
+      "required_actions": 0, "action_s": 6, "pause_s": 3,
+      "metrics": [
+        {
+          "kind": "saving", "source": "Synthetic exports A-D, measured seconds",
+          "group": "time", "scope": "four matched exports, request to ready",
+          "label": "共省 16 秒（13.3%），平均省 4 秒，3/4 次比較快",
+          "pairs": [["A", 30, 25], ["B", 30, 31], ["C", 30, 24], ["D", 30, 24]],
+          "total": "16", "mean": "4"
+        }
+      ]
+    },
+    {
+      "id": "survey", "role": "appendix", "takeaway": "多數心得提到取捨。",
+      "visible": "回報中有 8/12 提到取捨（66.7%）。",
+      "buttons": 0, "tabs": 0, "disclosures": 1,
+      "metrics": [
+        {
+          "kind": "share", "source": "Synthetic firsthand reports",
+          "scope": "12 eligible reports", "group": "feedback",
+          "label": "8/12 提到取捨（66.7%）", "count": 8, "n": 12
+        }
+      ]
+    }
+  ]
+}

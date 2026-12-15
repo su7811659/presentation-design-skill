@@ -17,6 +17,12 @@ Sampling limitations:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | | | | | | | | | | | | | | |
 
+## Featured examples
+
+| Live slide | Selected IDs | Visible reason for selection | Eligible base and balance of findings | Contradictory evidence | Full list location |
+|---|---|---|---|---|---|
+| | | | | | |
+
 ## Coding and chart checks
 
 Primary-conclusion codebook:

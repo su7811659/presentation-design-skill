@@ -56,9 +56,17 @@ When a filter is interactive, explicitly label whether charts reflect the filter
 
 Place community voices after the motivation when that helps set up the research. A useful sequence is: release/claim → actual user experiences → synthesized observations → suitable/caution scenarios → technical explanation and own experiments → claim-by-claim comparison → practical advice. Adapt to the deck rather than forcing this sequence or a fixed page number.
 
-**Voice list:** use a dedicated, scrollable region for many entries in an HTML deck, with a fixed title/summary and visible caveat. Each entry needs a plain-language finding headline, concise translated content, source and date, evidence label, meaningful multiple tags, and a link or expandable original text when useful. Use authentic platform marks (or clearly named text fallback) beside source metadata to help distinguish Reddit, GitHub, X, Threads, etc.; keep them small and readable. This is functional source identification, not a reason to add icon grids to unrelated slides. Use controlled label colors, consistent tag wording, and distinguish interactive filters from static labels. Keep original language accessible without overwhelming the main view. For static formats, use a curated sample and source appendix rather than implying a scrollable list.
+### Live route
 
-**Filters:** offer platform, evidence type, and topic filters when the collection is large enough. Specify multi-select semantics (e.g. OR within a dimension, AND across dimensions); show number matched, clear/reset, and a useful empty state. Clicking a tag may apply its filter. Test scrolling over list and keyboard focus, filter changes, original expansion, source links and slide navigation. The default state must remain coherent during the talk; avoid accidental slide changes while reading the list.
+When community evidence is supporting context, plan one or two synthesis slides in total. Set a different budget if the talk itself is about community research. Show the eligible base, one finding and its limitation up front. Put the full list, filters, codebook and matrix on the reading route. The presenter must be able to explain the result without scrolling.
+
+For featured examples, state the selection rule beside them. For example, “Two reports chosen to contrast reading and editing, from 12 firsthand accounts.” Explain any extremes and retain counterexamples. Do not claim these examples represent the balance of the sample. Rank examples only on comparable measures. A majority of mixed reports supports a conditional headline about those reports, never a majority approval claim.
+
+### Reading route or appendix
+
+**Voice list:** where readers need to inspect many entries in HTML, consider a dedicated, scrollable region with a fixed title/summary and visible caveat. Each entry needs a plain-language finding headline, concise translated content, source and date, evidence label, meaningful multiple tags, and a link or expandable original text when useful. Use authentic platform marks (or clearly named text fallback) beside source metadata to help distinguish Reddit, GitHub, X, Threads, etc.; keep them small and readable. This is functional source identification, not a reason to add icon grids to unrelated slides. Use controlled label colors, consistent tag wording, and distinguish interactive filters from static labels. Keep original language accessible without overwhelming the main view. For static formats, use a curated sample and source appendix rather than implying a scrollable list.
+
+**Filters:** for a browsable archive, offer platform, evidence type, and topic filters when the collection is large enough. Specify multi-select semantics (e.g. OR within a dimension, AND across dimensions); show number matched, clear/reset, and a useful empty state. Clicking a tag may apply its filter. Test scrolling over list and keyboard focus, filter changes, original expansion, source links and slide navigation. The default state must remain coherent during the talk; avoid accidental slide changes while reading the list.
 
 **Synthesis:** use one chart page or more where necessary to explain distribution and themes. Keep "what this sample says" separate from "what is actually true." Summarize suitable and caution scenarios with concrete conditions and direction of outcome, not a universal whitelist/blacklist. Link each scenario to contributing evidence and disclose contradictory cases.
 
@@ -66,7 +74,7 @@ Place community voices after the motivation when that helps set up the research.
 
 Extract a short list of testable claims before presenting own results. Phrase them precisely and separate explicit source claims from hypotheses inspired by the discussion. Connect each to a relevant experiment or explicitly identify a gap. If the experiment predates the community collection, call the comparison retrospective; do not imply preregistration or that the study was designed in response to posts discovered later.
 
-At the end, use a claim-to-evidence matrix:
+Retain a claim-to-evidence matrix in the working record or appendix. Bring only decision-relevant rows back to the live conclusion.
 
 | External claim / derived hypothesis | Relevant own test and metric | Observed result | Assessment | Scope/limit |
 |---|---|---|---|---|

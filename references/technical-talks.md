@@ -10,7 +10,13 @@ Use the relevant checks when a talk explains a mechanism, compares alternatives 
 4. **Test the mechanism against behavior.** Show one actual dependency, including what enters and exits each step. Distinguish a capability from its use in a trace. Match the baseline fairly. A counterexample earns space when it changes a recommendation. Label its scope and show aggregate evidence separately.
 5. **Resolve the opening.** Give one situation where the recommendation applies, one condition that changes it, and a practical way to check the outcome. Preserve uncertainty where the evidence runs out.
 
+## Present a trace
+
+Prefer one authentic execution excerpt that shows the dependency. Name the input, highlight only the lines currently being discussed and point to their output. Keep surrounding code readable at reduced emphasis. Preserve the original order and label omissions, simulations and reformatting. Make the result visible even if the speaker skips the animation. Supply the full excerpt or source reference for follow-up where permitted.
+
 ## Audit the numbers
+
+Apply [quantitative communication](quantitative-communication.md) and maintain a [metric ledger](../templates/metric-ledger.md).
 
 For each material result, retain a row in the working notes or build inputs. Use the [storyboard fields](../templates/storyboard.md) if helpful.
 

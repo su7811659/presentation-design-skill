@@ -33,3 +33,16 @@ After: small real platform marks identify the source of each entry, multiple mea
 ## Community observations without payoff
 Before: present a positive testimonial at the start, show unrelated benchmark results, and conclude the community was correct.
 After: extract specific claims and conditions, compare each to the appropriate own test and metric, label directional consistency or the actual evidence gap, and explicitly say when a comparison is retrospective. Retain opposing findings and untested scenarios.
+
+## Words and numbers in a live talk
+
+All figures below are synthetic.
+
+| Hard to interpret | More useful | What to check |
+|---|---|---|
+| 本批回報多呈現使用上的取捨 | 12 則心得裡，8 則說效果要看任務。 | Count reports and preserve mixed findings. |
+| 未隔離 | 我們還沒單獨測過寫入速度。 | Name the missing test. |
+| 下載耗時降低 10% | 10 次下載合計從 200 秒降到 180 秒，平均快 2 秒（10%）。 | Check total, base and unit. Add wins when paired records exist. |
+| 成功率增加 5% | 通過率從 16/20 提高到 17/20，多 5 個百分點。 | Separate percentage points from relative changes. |
+| 推薦全面改用新版 | 每次約快半秒，單靠這點還不急著換。 | Calibrate advice to costs, risks and the size of the gain. |
+| 切到第二個頁籤才知道有兩次失敗 | 8 次有 6 次完成，另 2 次逾時。 | Keep failures visible. Put individual logs in the appendix. |

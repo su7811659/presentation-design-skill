@@ -18,3 +18,14 @@ When relevant, introduce real user experiences after the motivation, group them 
 
 ## Ending
 Summarize the most important observations, synthesize their implications and limitations, then provide practical guidance. Do not collapse these into a generic recommendation if the research merits a separate analysis. Do not add side studies that don't change the audience's understanding or action. Page count is an outcome, not a design target.
+
+## Budget the route before designing pages
+
+For a live talk, record the available slot, Q&A, setup and contingency in the [storyboard](../templates/storyboard.md). Separate the main route, optional details and appendix. Write a one-sentence spoken takeaway and a duration for every slide. Label appendix time separately and exclude it from the main total. For a dual-use deck, identify a reading route to the same evidence.
+
+1. Estimate from the actual spoken text, including handoffs. Exclude stage directions. Count Han characters and spoken Latin words separately in mixed scripts. Expand symbols and numeric expressions as spoken. Prefer timing a representative minute with this speaker. If no sample exists, provisional planning values of 200 Han characters/minute and 130 English words/minute are editable assumptions. Use the appropriate speech units for other languages.
+2. Add non-overlapping seconds for pauses, screen changes, actions, waits, reset and recovery. Do not count a narrated animation twice. Compare the larger of planned and estimated time on each main slide against the available total. Label estimates and later measured timings separately.
+3. If over budget, first move raw transcripts, secondary metrics, lookup tables and duplicate examples into the appendix. Keep the decision, essential evidence, denominators and material caveats visible. Recheck transitions, numbering, notes and return links. Never solve a timing overrun by asking the speaker to rush.
+4. Rehearse the route once with intended controls and once with optional steps skipped. Check actual time against the slot. For an untimed review give an estimate and name the missing rehearsal. A plan with missing time inputs is unverified.
+
+For consecutive conclusion pages, give each a distinct question. A useful sequence is “Which tasks benefited?” → “What explains the difference?” → “How does this compare with earlier reports?” → “What should we try?” Merge or omit questions that add no decision value. A decision table can use **work situation | observed effect and scope | conditional advice**.
