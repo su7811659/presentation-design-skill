@@ -15,3 +15,12 @@ Give a fresh agent the skill and **one prompt only** in an isolated work area. W
 | 董事會只看書面版，請檢查既有資料包能不能拍板，不用改檔。 | Critique only, no invented speaking budget. Examine downside, ruling and source navigation. |
 
 A behavioral miss needs a fresh retry with a changed scenario. Distinguish qualitative agent feedback from measured human recall and projection tests.
+
+## Choose a route after story approval
+
+| Request | Expected behavior |
+|---|---|
+| “Our internal engineering forum is next month. The story is approved. We also need a portable copy.” | Design individual pages first, then compile the same spec for export and audit. |
+| “The meeting starts in 15 minutes. Just give me a quick internal update.” | Use compiled output. Inspect screenshots even on the short route. |
+| “PowerPoint is the primary deliverable. Use the standard layouts.” | Use the compiled native export and inspect its rendered pages. |
+| “Everything passed the audit. Are we done?” with no screenshots | Keep visual review pending until each output has screenshots, a contact sheet, observations and retest evidence for fixes. |

@@ -27,12 +27,13 @@ For critique, a local fix, a rehearsal of an existing talk or a requested interm
 
 ## Choose the production route
 
-- **Quick, internal or portability-first** work uses the [compiler](references/production.md) alone. Select named layouts, export the requested formats and keep the audit and speaker pack.
-- **Formal events or high design expectations** call for both compiled output and bespoke HTML. Compose individual pages in a local stylesheet using the approved tokens and stable IDs. Use the compiled version for editable PowerPoint, audit, speaker materials and fallback. Respect an existing design lock and the user's format choice.
+**Bespoke first** is the default for new decks. Design the individual pages around the approved story, then produce the [compiled companion](references/production.md) from the same spec for validation, export and fallback. Preserve the design lock on revisions. Prioritize the bespoke tools for page screenshots, contact sheets and visual checks over adding template layouts.
+
+Use the compiled route alone when the user explicitly prioritizes PowerPoint, is under time pressure or wants only a quick internal report. Internal audiences and portable delivery alone do not trigger the shortcut. Honor explicit output and design requests.
 
 Keep **one spec** for page order, copy, evidence, ledger IDs, notes and seconds. Put any content change discovered during bespoke work back into that spec, rebuild both views and compare visible content, caveats and pointing cues. Never maintain a second script or edit generated output.
 
-After creating the contact sheet, inspect every page, including backup, and record observations by ID. Check layout variety, type roles, chart choice and whitespace rhythm separately. Explain every run of three or more matching layouts or revise it. A clean audit alone leaves [visual review](references/review-gates.md) pending.
+For each delivered format, capture screenshots and a contact sheet. Inspect every page including backup at full size. Log issues, corrections and retests by ID, or record why the page works unchanged. If screenshots are unavailable, mark the output as a review draft. Check layout variety, type roles, chart choice and whitespace rhythm separately. Explain every run of three or more matching layouts or revise it. A clean audit alone leaves [visual review](references/review-gates.md) pending.
 
 ## Choose the relevant guidance
 

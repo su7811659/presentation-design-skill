@@ -36,7 +36,7 @@ Omit `--pptx` for a standard-library build. Output includes `deck.html`, optiona
 
 ### Two views of one spec
 
-For a formal talk or bespoke design run both routes together. For internal, quick or portable work use the full build above. The following example adds an optional design file and a page-specific stylesheet.
+Start with bespoke composition and generate its compiled companion from the same spec. Use the standalone compiled build above for a PowerPoint-first request, a tight deadline or a quick internal report. The following example adds an optional design file and a page-specific stylesheet.
 
 ```sh
 python3 scripts/deck.py examples/deck.json --out work/dual --design examples/design.json --bespoke examples/bespoke.css --pptx
