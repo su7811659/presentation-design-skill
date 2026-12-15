@@ -1,5 +1,5 @@
 // Exercise a generated deck from disk with networking disabled.
-const { chromium } = require('playwright');
+const launchChromium = require('../scripts/chromium.cjs');
 const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
@@ -8,8 +8,8 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 (async () => {
+  const browser = await launchChromium();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'deck-'));
-  const browser = await chromium.launch();
   const errors = [];
   try {
     const build = (...flags) => execFileSync('python3',['-B','scripts/deck.py','examples/deck.json','--out',dir,...flags],

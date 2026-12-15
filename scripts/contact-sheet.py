@@ -6,8 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import fitz
-from PIL import Image, ImageDraw
+from dependencies import optional_import
 
 
 def convert(path, out):
@@ -29,7 +28,9 @@ def convert(path, out):
         elif shutil.which("dsoffice"):
             cmd = ["dsoffice", "convert", "--input", str(path), "--output", str(pdf)]
         else:
-            raise SystemExit("Install LibreOffice or pass a local PDF export.")
+            raise SystemExit(
+                "Install LibreOffice or pass a local PDF export. See references/production.md."
+            )
         subprocess.run(cmd, check=True, timeout=150)
         dest = out / pdf.name
         shutil.copyfile(pdf, dest)
@@ -37,6 +38,11 @@ def convert(path, out):
 
 
 def sheets(path, out, compare=None):
+    with optional_import("PyMuPDF"):
+        import fitz
+    with optional_import("Pillow"):
+        from PIL import Image, ImageDraw
+
     out.mkdir(parents=True, exist_ok=True)
     doc = fitz.open(convert(path, out) if path.suffix.lower() == ".pptx" else path)
     ref = fitz.open(compare) if compare else None

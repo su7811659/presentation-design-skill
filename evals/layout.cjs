@@ -1,11 +1,11 @@
 // Optional browser regression check. Requires Playwright with Chromium installed.
-const { chromium } = require('playwright');
+const launchChromium = require('../scripts/chromium.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await launchChromium();
   try {
     const page = await browser.newPage({ offline: true });
     const src = fs.readFileSync(path.join(__dirname, '../scripts/check-layout.js'), 'utf8');

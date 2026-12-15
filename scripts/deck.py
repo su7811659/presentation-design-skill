@@ -8,6 +8,7 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from dependencies import optional_import
 from speaker import note_lines
 from styles import LAYOUTS, PRESETS, tokens
 
@@ -291,6 +292,10 @@ def write(path, obj):
 def build(args):
     from webdeck import gallery, render
 
+    if args.pptx:
+        with optional_import("python-pptx"):
+            from powerpoint import export
+
     d = read(args.spec)
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -347,8 +352,6 @@ def build(args):
     write(out / "speaker-pack.md", pack)
     write(out / "deck.html", render(d, t, rows))
     if args.pptx:
-        from powerpoint import export
-
         export(d, t, rows, out / "deck.pptx", notes_text)
 
 

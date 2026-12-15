@@ -1,6 +1,5 @@
 """Editable 16:9 adapter. All dimensions below are points."""
 
-from lxml import etree
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData, XyChartData
 from pptx.dml.color import RGBColor
@@ -13,7 +12,9 @@ from pptx.enum.chart import (
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.opc.constants import CONTENT_TYPE
+from pptx.opc.oxml import serialize_part_xml
 from pptx.opc.package import XmlPart
+from pptx.oxml import parse_xml
 from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Pt
 
@@ -38,7 +39,7 @@ def apply_theme(prs, tokens, lang):
     for part in prs.part.package.iter_parts():
         if part.content_type != CONTENT_TYPE.OFC_THEME:
             continue
-        root = part._element if isinstance(part, XmlPart) else etree.fromstring(part.blob)
+        root = part._element if isinstance(part, XmlPart) else parse_xml(part.blob)
         scheme = root.find(".//{*}clrScheme")
         fonts = root.find(".//{*}fontScheme")
         for node in (root, scheme, fonts):
@@ -55,9 +56,7 @@ def apply_theme(prs, tokens, lang):
             face.find("{*}ea").set("typeface", tokens["cjk"])
             face.find(f"{{*}}font[@script='{script}']").set("typeface", tokens["cjk"])
         if not isinstance(part, XmlPart):
-            part.blob = etree.tostring(
-                root, encoding="UTF-8", xml_declaration=True, standalone=True
-            )
+            part.blob = serialize_part_xml(root)
 
 
 def fill(shape, color):

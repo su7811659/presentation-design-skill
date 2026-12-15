@@ -11,6 +11,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
+from dependencies import optional_import
+
 
 def pptx(path):
     themes, layouts, masters, sequence = [], [], [], []
@@ -111,7 +113,8 @@ def css(path):
 
 
 def pdf(path):
-    import fitz
+    with optional_import("PyMuPDF"):
+        import fitz
 
     colors, fonts, sizes = Counter(), Counter(), Counter()
     with fitz.open(path) as doc:
@@ -130,7 +133,8 @@ def pdf(path):
 
 
 def picture(path):
-    from PIL import Image
+    with optional_import("Pillow"):
+        from PIL import Image
 
     with Image.open(path) as im:
         im.thumbnail((320, 320))
