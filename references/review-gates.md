@@ -19,6 +19,15 @@ For the sequence: compare three consecutive pages at a time; look for repeated t
 
 Record concrete slide numbers, issues, repairs and re-render outcomes. Aesthetic assessment is subjective; don't invent a numerical score or claim independent reviewer approval. Re-run the visual checks on changed slides and neighboring contact sheets. If actual images cannot be rendered or inspected, report the gate as unverified.
 
+After generating each contact sheet, look at every page again in sequence. Log a finding for **every ID**, including appendix pages, in a saved copy of `review.json` or the [report](../templates/review-report.md). For each output record four separate decisions with slide evidence.
+
+- [ ] **Layout variety** — identify repeated silhouettes even across different layout names. Resolve each warning or explain the benefit to this audience.
+- [ ] **Type roles** — compare actual display, body, mono and CJK faces with the intended hierarchy. Verify line breaks and sizes at the back-row scale.
+- [ ] **Chart choice** — check that the marks fit the question, direct labels, denominator and caveat. Consider large fractions when all bars are full. Record N/A for no quantitative evidence.
+- [ ] **Whitespace rhythm** — compare adjacent focal points, margins, dense sections and quieter transitions. Flag awkward voids, splits and collisions.
+
+With two HTML views check visible text, units, order, pointing cues and notes against the same spec. Check each exported format independently. A pending report or unresolved visual failure prevents visual sign-off. The compiler warning itself is advisory.
+
 ## Gate B2: source assets and screenshots
 Check whether real assets were used where they materially help (not by quota). Inspect every inserted visual at slide scale, including crop, readability, attribution, original URL, date/version, permissions and privacy. Confirm screenshots actually came from the stated page, excerpts and simulations are labeled, logos do not imply endorsement, and source assets/fallbacks render offline when claimed. For community feedback, inspect source links, translation accuracy, dates, sample caveats, deduplication, contrasting findings and scroll affordance. See [asset sourcing](asset-sourcing.md).
 

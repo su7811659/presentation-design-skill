@@ -17,6 +17,16 @@ Artifact and revision ___ · audience and mode ___ · target resolution, device 
 
 Live budget ___ min, less reserves ___, speech ___, actions and waits ___, estimated total ___, actual timed run ___, optional cuts ___.
 
+## Contact sheet decisions
+
+Sheet and output ___ · reviewer ___ · layout variety ___ · type roles and actual substitutions ___ · chart choice ___ · whitespace rhythm ___
+
+| ID (include every page) | First focal point | Repetition, spacing or other observation | Reason to keep or change | Retest |
+|---|---|---|---|---|
+| | | | | |
+
+Repeated layout runs and reasons ___ · visible content, notes and timing parity across versions ___
+
 ## Independent review
 
 Reviewer and context ___ · timed exposure or untimed review ___ · materials shown ___

@@ -1,0 +1,15 @@
+/* A library trial. Keep the phone reader in its single-column layout. */
+@media print, screen and (min-width:701px) {
+  [data-page=P01] .cover .content {border-left:1cqw solid var(--accent);padding-left:4cqw}
+  [data-page=P01] .cover h2 {max-width:6em;line-height:1.14;margin-bottom:3cqw}
+  [data-page=P02] .big-number .content {display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:4cqw}
+  [data-page=P02] .big-number h2 {font-size:var(--display);line-height:1.25}
+  [data-page=P02] .big-number figure {margin-top:0}
+  [data-page=P03] .comparison .body {gap:0}
+  [data-page=P03] .comparison .body p {border:0;border-radius:0;padding:3cqw;background:var(--tint)}
+  [data-page=P03] .comparison .body p:first-child {background:var(--accent);color:var(--canvas)}
+  [data-page=P03] .comparison .body p:first-child strong {color:inherit}
+  [data-page=P04] .closing {background:var(--text);color:var(--canvas)}
+  [data-page=P04] .closing :is(header,footer strong,.body) {border-color:currentColor;color:inherit}
+  [data-page=P04] .closing .badge:before {background:currentColor}
+}

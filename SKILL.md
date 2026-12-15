@@ -25,6 +25,15 @@ After approval, compare the same content in three styles, edit the timed storybo
 
 For critique, a local fix, a rehearsal of an existing talk or a requested intermediate artifact, enter at that step. Keep scope narrow. Preserve approved decisions and stable IDs. Reading-only work needs a reading path and no invented live slot or speaker homework.
 
+## Choose the production route
+
+- **Quick, internal or portability-first** work uses the [compiler](references/production.md) alone. Select named layouts, export the requested formats and keep the audit and speaker pack.
+- **Formal events or high design expectations** call for both compiled output and bespoke HTML. Compose individual pages in a local stylesheet using the approved tokens and stable IDs. Use the compiled version for editable PowerPoint, audit, speaker materials and fallback. Respect an existing design lock and the user's format choice.
+
+Keep **one spec** for page order, copy, evidence, ledger IDs, notes and seconds. Put any content change discovered during bespoke work back into that spec, rebuild both views and compare visible content, caveats and pointing cues. Never maintain a second script or edit generated output.
+
+After creating the contact sheet, inspect every page, including backup, and record observations by ID. Check layout variety, type roles, chart choice and whitespace rhythm separately. Explain every run of three or more matching layouts or revise it. A clean audit alone leaves [visual review](references/review-gates.md) pending.
+
 ## Choose the relevant guidance
 
 | When | Read and use |

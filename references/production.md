@@ -34,6 +34,23 @@ python3 scripts/audit-talk.py work/audit.json
 
 Omit `--pptx` for a standard-library build. Output includes `deck.html`, optional `deck.pptx`, `speaker-pack.md`, `tokens.json` and `audit.json`. The PPTX adapter uses native editable text boxes, charts with embedded data and speaker notes. It adapts geometry for PowerPoint. HTML interaction, motion, shadows and exact type wrapping do not carry over. Audit is mandatory on full builds. A successful build is still a review draft until [release checks](review-gates.md) pass.
 
+### Two views of one spec
+
+For a formal talk or bespoke design run both routes together. For internal, quick or portable work use the full build above. The following example adds an optional design file and a page-specific stylesheet.
+
+```sh
+python3 scripts/deck.py examples/deck.json --out work/dual --design examples/design.json --bespoke examples/bespoke.css --pptx
+node scripts/render-qa.cjs work/dual/deck.html work/dual/compiled
+node scripts/render-qa.cjs work/dual/bespoke.html work/dual/custom
+python3 scripts/contact-sheet.py work/dual/custom/slides.pdf --compare work/dual/compiled/slides.pdf --out work/dual/pairs
+```
+
+`--design` accepts only a replacement `style` and/or a `layouts` map from page ID to named layout. Both views and PPTX use the resulting selection. The same density, ledger and timing checks apply. `--bespoke` adds a second HTML file with identical page markup. Use trusted, offline CSS scoped to `[data-page=P02]` inside the cloned presenter frame. Recompose the headline, body, figure and individual items with selectors. Preserve mobile reading, notes, visible copy, order and caveats. The CSS guard catches common copy and asset mistakes, and cannot sandbox untrusted stylesheets. Change copy only in the spec. Rebuild into a fresh directory and review both views.
+
+Every full build writes a fresh `review.json`. Keep completed review notes separately. Three or more identical layouts in succession on the same route produce a console warning and an entry with IDs. Explain purposeful repetition in `layout_reason` on a slide in the run or in the report. Inspect every page and fill in the four visual decisions in [Gate B](review-gates.md).
+
+### Input fields
+
 | Field | Contract |
 |---|---|
 | title, lang, type, venue, style | Nonempty title, language tag, primary [type](types.md), meeting / classroom / hall and a [style object](styles.md). Language defaults to zh-TW and venue to meeting. |
@@ -83,5 +100,7 @@ python3 scripts/contact-sheet.py work/deck.pptx --out work/office-review
 ```
 
 The browser pass runs offline at 1440 × 900 and 1024 × 650 with reduced motion. Inspect `layout.json`, individual PNGs, the slide PDF and the A4 handout with expanded evidence. The [probe](interaction.md#checking-rendered-html) can miss overlaps. Compare each thumbnail with the full slide at projection size. The PPTX pass needs local LibreOffice (`libreoffice` or `soffice`, alternatively the LibreOfficeKit `dsoffice` CLI). If unavailable, pass a locally exported PDF. Inspect six-up sheets, fonts, native notes, chart editing and page count. For side-by-side comparison add `--compare reference.pdf` to the contact sheet command with equal page counts in matching order. Use only trusted files.
+
+The browser pass writes `fonts.json` beside `layout.json`. Compare requested stacks with the families Chromium used for rendered glyphs in each page's text roles at 1440 px. A role may need multiple fonts or contain no text. Report substitutions. For a PowerPoint export also run `python3 scripts/inspect-style.py work/office-review/deck.pdf` to see actual exported PDF faces. Substitution depends on the host.
 
 Inspect changed pages and neighbors again after every revision. Record which machines, fonts and controls were exercised. Keep self-review, an independent critic and an actual timed human test distinct.

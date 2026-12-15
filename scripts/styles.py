@@ -2,6 +2,8 @@
 
 import re
 
+from typography import sizes, stacks
+
 # Required body lines (or code lines), maximum, maximum ledger rows.
 LAYOUTS = {
     "cover": (1, 1, 0),
@@ -12,6 +14,11 @@ LAYOUTS = {
     "code-walkthrough": (1, 7, 0),
     "data-headline": (1, 1, 4),
     "closing": (1, 2, 0),
+    "big-number": (1, 1, 2),
+    "dot-plot": (1, 1, 4),
+    "quote": (1, 2, 0),
+    "flow": (2, 4, 0),
+    "table": (2, 6, 0),
 }
 # family, typography, palette, grid, rhythm, radius, shadow, motion ms, native tone
 PRESETS = {
@@ -71,7 +78,6 @@ PALETTES = {  # light canvas, ink, accent, dark canvas, dark accent
     "earth": ("F9F5E9", "352B1B", "735114", "252013", "F0CF88"),
     "mono": ("FFFFFF", "111111", "333333", "111111", "E4E4E4"),
 }
-FONTS = {"serif": "Georgia", "mono": "DejaVu Sans Mono", "sans": "Arial", "human": "Trebuchet MS"}
 GRIDS = {"wide": (6, 72), "grid": (12, 48), "standard": (8, 60)}
 DENSITY = {"airy": (26, 1.33, 72), "normal": (23, 1.30, 94), "dense": (21, 1.26, 110)}
 VENUES = {"meeting": 18, "classroom": 22, "hall": 26}
@@ -108,14 +114,10 @@ def tokens(style, venue="meeting", kind="", lang="zh-TW"):
     if "rounded" in style:
         radius = 12 if style["rounded"] else 0
     canvas, text, accent, night, bright = PALETTES[palette]
-    cjk = ("Noto Serif CJK " if font == "serif" else "Noto Sans CJK ") + (
-        "SC" if lang in ("zh-CN", "zh-Hans") else "TC"
-    )
-    face = FONTS[font]
+    brand = style.get("brand", {})
     if tone == "dark":
         canvas, text, accent = night, "F7FAFF", bright
     if "brand" in style:
-        brand = style["brand"]
         if not brand["source"].strip() or brand["confirmed"] is not True:
             raise ValueError("unconfirmed brand")
         if tone != "print":
@@ -125,9 +127,6 @@ def tokens(style, venue="meeting", kind="", lang="zh-TW"):
             accent = brand["safe_accent"][tone]
         if not all(re.fullmatch("[a-fA-F0-9]{6}", c) for c in (canvas, text, accent)):
             raise ValueError("bad brand colors")
-        face, cjk = brand["font"], brand["cjk"]
-        if not all(re.fullmatch(r"[\w .-]{1,64}", f) for f in (face, cjk)):
-            raise ValueError("bad font name")
     if tone == "print":
         canvas, text, accent, shadow, motion = "FFFFFF", "111111", "222222", 0, 0
     if style.get("safe") and tone != "print" and "brand" not in style:
@@ -137,7 +136,8 @@ def tokens(style, venue="meeting", kind="", lang="zh-TW"):
     if min(ratios) < 4.5:
         raise ValueError(f"insufficient text contrast {ratios}")
     base, scale, limit = DENSITY[density]
-    body = max(base, VENUES[venue])
+    fonts = stacks(font, lang, brand)
+    type_sizes = sizes(brand, base, scale, VENUES[venue])
     columns, margin = GRIDS[grid]
     layouts = style.get("brand", {}).get("layouts", list(LAYOUTS))
     if not isinstance(layouts, list) or not layouts or not set(layouts) <= LAYOUTS.keys():
@@ -152,13 +152,14 @@ def tokens(style, venue="meeting", kind="", lang="zh-TW"):
         "accent": accent,
         "chart": colors,
         "contrast": ratios,
-        "font": face,
-        "cjk": cjk,
+        "fonts": fonts,
+        "font": fonts["display"]["latin"][0],
+        "cjk": fonts["display"]["cjk"][0],
+        "hero": round(type_sizes["title"] * 1.95),
+        "code": max(type_sizes["body"], 25),
+        "gap": {"airy": 26, "normal": 20, "dense": 14}[density],
         "scale": scale,
-        "body": body,
-        "title": round(body * scale**2),
-        "display": round(body * scale**3),
-        "label": max(16, VENUES[venue] - 2),
+        **type_sizes,
         "columns": columns,
         "margin": margin,
         "density": density,

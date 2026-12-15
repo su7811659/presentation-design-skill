@@ -252,11 +252,117 @@ class DeckTests(unittest.TestCase):
         self.assertIn(["--accent", "#133685"], card["observations"]["declarations"])
         self.assertFalse(card["confirmed"])
 
+    def test_bespoke_shares_one_body_and_audit(self):
+        self.cli()
+        baseline = [(self.out / f).read_bytes() for f in ("audit.json", "speaker-pack.md")]
+        design, css = self.out / "design.json", self.out / "design.css"
+        deck.write(design, {"layouts": {"P02": "big-number"}})
+        deck.write(css, "[data-page=P01] h2 { max-width: 12em }")
+        self.cli("--design", design, "--bespoke", css)
+        a, b = [(self.out / f).read_text() for f in ("deck.html", "bespoke.html")]
+        self.assertNotEqual(a, b)
+        self.assertEqual(a.split("</style>")[1], b.split("</style>")[1])
+        self.assertIn('class="slide big-number', a)
+        self.assertEqual(
+            baseline, [(self.out / f).read_bytes() for f in ("audit.json", "speaker-pack.md")]
+        )
+        for bad in ({"notes": {}}, {"ledger": {}}, {"layouts": {"X999": "quote"}}):
+            deck.write(design, bad)
+            self.cli("--design", design, ok=False)
+        for bad in (
+            "a{content:'new'}",
+            "</style>",
+            "a{background:url(file.png)}",
+            "@import 'remote.css'",
+        ):
+            deck.write(css, bad)
+            self.cli("--bespoke", css, ok=False)
+
+    def test_layout_warning_is_advisory_and_route_specific(self):
+        for i in (0, 1, 2):
+            self.d["slides"][i].update(layout="statement", ledger=[])
+        self.d["slides"].insert(1, self.d["slides"].pop())
+        for reason in ("", "Compare three different floors"):
+            self.d["slides"][0]["layout_reason"] = reason
+            self.assertIn("REVIEW consecutive layout", self.cli())
+            report = deck.read(self.out / "review.json")
+            self.assertEqual(
+                report["layout_warnings"],
+                [{"layout": "statement", "ids": ["P01", "P02", "P03"], "reason": reason}],
+            )
+            self.assertEqual(report["visual_review"], "pending")
+
+    def test_reference_css_is_reusable_after_review(self):
+        css = self.out / "theme.html"
+        deck.write(
+            css,
+            """<style>:root{--paper:white;--ink:#172033;--link:#2563eb;
+            --sans:Inter, "Noto Sans TC", sans-serif;--mono:'IBM Plex Mono',monospace}
+            #stage{width:1440px}body{font-family:var(--sans);font-size:27px}
+            .header h1{font-family:Georgia,"Noto Serif TC";font-size:54px}
+            .cover h1{font-size:90px} a{color:var(--link)}</style>""",
+        )
+        brand = json.loads(
+            subprocess.check_output(
+                [sys.executable, str(ROOT / "scripts/inspect-style.py"), str(css)]
+            )
+        )["observations"]["brand_candidate"]
+        self.d["style"]["brand"] = brand
+        with self.assertRaisesRegex(ValueError, "unconfirmed"):
+            self.compile()
+        brand["confirmed"] = True
+        t, rows, _ = self.compile()
+        self.assertEqual((t["accent"], t["display"], t["title"], t["body"]), ("2563EB", 60, 36, 18))
+        self.assertEqual(t["fonts"]["display"]["cjk"][0], "Noto Serif TC")
+        self.assertEqual(t["fonts"]["body"]["cjk"][0], "Noto Sans TC")
+        self.assertEqual(t["fonts"]["mono"]["latin"][0], "IBM Plex Mono")
+        html = webdeck.render(self.d, t, rows)
+        for key, face in (("heading", "Georgia"), ("font", "Inter"), ("mono", "IBM Plex Mono")):
+            self.assertIn(f"--{key}:&quot;{face}&quot;", html)
+        brand["fonts"]["body"]["latin"] = ["Invalid; font"]
+        with self.assertRaises(ValueError):
+            self.compile()
+
+    def test_new_layouts_preserve_validation(self):
+        slide = self.d["slides"][1]
+        for layout in ("big-number", "dot-plot"):
+            slide["layout"] = layout
+            t, rows, _ = self.compile()
+            html = webdeck.render(self.d, t, rows)
+            for text in ("8/12", "66.7%", "4/12", "33.3%", slide["alt"]):
+                self.assertIn(text, html)
+            slide["seconds"] = 1
+            with self.assertRaises(ValueError):
+                self.compile()
+            slide["seconds"] = 40
+        slide.update(layout="table", ledger=[])
+        for body in (["a|b", "c"], ["a|b", "c|"], ["a|b", "c|30%"]):
+            slide.update(body=body)
+            with self.assertRaises(ValueError):
+                self.compile()
+
+    @unittest.skipUnless(importlib.util.find_spec("pptx"), "optional python-pptx")
+    def test_native_table_dots_and_large_numbers(self):
+        from pptx import Presentation
+        from pptx.enum.chart import XL_CHART_TYPE
+
+        self.d["slides"][1]["layout"] = "dot-plot"
+        self.d["slides"][2].update(layout="table", body=["地點 | 影響", "一樓 | 可支援"])
+        self.d["slides"][3].update(layout="big-number", ledger=["L1"], alt="八人自行完成")
+        self.cli("--pptx")
+        slides = Presentation(self.out / "deck.pptx").slides
+        chart = next(s.chart for s in slides[1].shapes if s.has_chart)
+        self.assertEqual(chart.chart_type, XL_CHART_TYPE.XY_SCATTER)
+        table = next(s.table for s in slides[2].shapes if s.has_table)
+        self.assertEqual(table.cell(1, 1).text, "可支援")
+        self.assertIn("8/12", [s.text for s in slides[3].shapes if s.has_text_frame])
+
     def test_all_named_layouts(self):
         for name, (low, _, metrics) in styles.LAYOUTS.items():
             with self.subTest(layout=name):
                 s = self.d["slides"][1]
-                s.update(layout=name, body=["一段話"] * low, ledger=["L1"] if metrics else [])
+                line = "選項 | 影響" if name == "table" else "一段話"
+                s.update(layout=name, body=[line] * low, ledger=["L1"] if metrics else [])
                 t, rows, _ = self.compile()
                 html = webdeck.render(self.d, t, rows)
                 self.assertIn('class="slide ' + name + " ", html)
@@ -295,10 +401,16 @@ class DeckTests(unittest.TestCase):
                     self.assertEqual(
                         [theme["colors"]["accent1"], theme["colors"]["accent2"]], tokens["chart"]
                     )
-                    for face in ("majorFont", "minorFont"):
-                        for slot, key in (("latin", "font"), ("ea", "cjk"), (script, "cjk")):
-                            self.assertEqual(theme["fonts"][face + "." + slot], tokens[key])
-                            self.assertIn(tokens[key], obs["explicit_fonts"])
+                    self.assertEqual(theme["typography"]["fonts"], tokens["fonts"])
+                    self.assertEqual(obs["brand_candidate"]["fonts"], tokens["fonts"])
+                    for face, role in (("majorFont", "display"), ("minorFont", "body")):
+                        for slot, key in (("latin", "latin"), ("ea", "cjk"), (script, "cjk")):
+                            expected = tokens["fonts"][role][key][0]
+                            self.assertEqual(theme["fonts"][face + "." + slot], expected)
+                            self.assertIn(expected, obs["explicit_fonts"])
+                    self.assertIn(tokens["fonts"]["mono"]["latin"][0], obs["explicit_fonts"])
+                    for key, value in theme["typography"]["sizes_pt"].items():
+                        self.assertEqual(tokens[key], value)
 
     @unittest.skipUnless(importlib.util.find_spec("pptx"), "optional python-pptx")
     def test_pptx_and_ingestion(self):

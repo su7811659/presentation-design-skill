@@ -49,3 +49,16 @@ Every layout needs a section, a visible takeaway and a body array. This shared c
 | code-walkthrough | 1–7 real code lines, up to 54 characters each | none |
 | data-headline | 1 interpretation or limit | 1–4 compatible shares or 1 paired series + alt |
 | closing | 1–2 action lines | none |
+| big-number | 1 qualification, with large count / denominator | 1–2 compatible shares + alt |
+| dot-plot | 1 interpretation on a common 0–100% scale | 1–4 compatible shares + alt |
+| quote | exact quote in takeaway, attribution in body line 1, optional context in line 2 | none |
+| flow | 2–4 short steps in reading order | none |
+| table | header and 1–5 rows, each a string with 2–4 nonempty cells separated by `\|` | none |
+
+Use tables for textual comparisons. Percentages still need mapped ledger evidence. For comparison pages, separate a short column heading from its explanation with a newline.
+
+## Type and components
+
+Each preset resolves `fonts.display`, `fonts.body` and `fonts.mono` to ordered `latin` and `cjk` lists. Display drives headings and large results, body drives explanations, and mono drives progress, IDs and code. The serif option pairs serif headlines with sans body copy in both scripts. The older top-level `font` and `cjk` output fields alias the display primaries. Use the [ingestion contract](ingestion.md) for independent overrides. Local fonts only. Check the actual glyph report on the delivery machine.
+
+Density controls gaps and padding in addition to copy limits. Material pairs a filled opener and a section badge with a two-column timeline and raised comparison panels. Swiss keeps straight rules and flat surfaces. In bespoke work arrange the same elements using grid, scale and alignment within the locked token system. Keep sources and caveats visible.

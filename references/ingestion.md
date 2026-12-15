@@ -27,6 +27,19 @@ Map to a compatible preset. Only confirmed source values may enter `style.brand`
  "font":"Arial","cjk":"Noto Sans CJK TC","colors":{"light":["FFFFFF","172A42","164B92"],"dark":["102238","FFFFFF","A5CEFF"]}}}
 ```
 
+For PPTX and HTML/CSS start from `observations.brand_candidate`. Check its values against the source, complete missing fields and copy only approved values into `style.brand` with `confirmed` set to true. Keep the observation file unmodified. For a separate design file use `{"style":{"preset":"swiss","brand": ...}}` and pass it with [`--design`](production.md). The legacy `font` and `cjk` set both headline and body. A role-specific example follows.
+
+```json
+{"source":"approved local reference","confirmed":true,
+ "colors":{"light":["FFFFFF","172033","2563EB"]},
+ "fonts":{"display":{"latin":["Georgia"],"cjk":["Noto Serif TC"]},
+          "body":{"latin":["Inter"],"cjk":["Noto Sans TC"]},
+          "mono":{"latin":["IBM Plex Mono","Consolas"],"cjk":["Noto Sans Mono CJK TC"]}},
+ "sizes_pt":{"display":60,"title":36,"body":20,"label":16}}
+```
+
+Static CSS inference uses simple selectors, variables and the first embedded stylesheet with a root rule. A fixed stage width maps px to a 960 pt slide, otherwise 1 px maps to 0.75 pt. Check all inferred roles, particularly link accents and the proposed light palette. Venue floors still apply. Missing font names fall through the preset stacks. PPTX uses native major and minor slots for display and body, explicit mono runs and a theme extension for the three stacks and sizes. Other editors may remove that extension. Inspect native slots and actual slides again after editing.
+
 Optional `brand.layouts` restricts the named catalog to an approved subset. For the safe variant provide `brand.safe_accent` keyed by light or dark. A mixed preset must respect brand constraints.
 
 Use the confirmed token card to preview three samples. A required design may further restrict available variants. Compare aligned reference and sample pages side by side. Ask the human which mismatches matter, revise and lock the selected style object only after approval. Save the mix locally with provenance and scope. Only move it into a reusable library if permitted.

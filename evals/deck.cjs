@@ -73,6 +73,18 @@ const assert = require('node:assert/strict');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await key('r');
     assert.equal(await page.locator('article:visible').count(),1);
+    build('--design','examples/design.json','--bespoke','examples/bespoke.css');
+    const qa = path.resolve(__dirname,'../scripts/render-qa.cjs');
+    const runQA = name => {
+      const out = path.join(dir,name);
+      execFileSync(process.execPath,[qa,path.join(dir,name+'.html'),out]);
+      const load = file => JSON.parse(fs.readFileSync(path.join(out,file+'.json'),'utf8'));
+      const fonts = load('fonts');
+      assert.equal(fonts.length,5);
+      assert.ok(fonts.every(p=>p.used.display.length && p.used.body.length && p.used.mono.length));
+      return load('layout').report.map(p=>p.inventory.visible);
+    };
+    assert.deepEqual(runQA('bespoke'),runQA('deck'));
     assert.deepEqual(errors,[]);
     console.log('Offline navigation, presenter, rehearsal export and mobile reading passed');
   } finally {

@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from dependencies import optional_import
+from typography import TYPE_NS, css_candidate
 
 
 def pptx(path):
@@ -34,7 +35,11 @@ def pptx(path):
                     script = node.get("script", node.tag.split("}")[-1])
                     if script in ("latin", "ea", "Hant", "Hans") and node.get("typeface"):
                         fonts[family + "." + script] = node.get("typeface")
-            themes.append({"file": name, "colors": colors, "fonts": fonts})
+            theme = {"file": name, "colors": colors, "fonts": fonts}
+            meta = root.find(".//{" + TYPE_NS + "}roles")
+            if meta is not None:
+                theme["typography"] = json.loads(meta.text)
+            themes.append(theme)
         for group, prefix, target in [
             ("slideMasters", "slideMaster", masters),
             ("slideLayouts", "slideLayout", layouts),
@@ -79,6 +84,7 @@ class StyleReader(HTMLParser):
     def __init__(self):
         super().__init__()
         self.blocks = []
+        self.stylesheets = []
         self.in_style = False
 
     def handle_starttag(self, tag, attrs):
@@ -94,17 +100,23 @@ class StyleReader(HTMLParser):
     def handle_data(self, data):
         if self.in_style:
             self.blocks.append(data)
+            self.stylesheets.append(data)
 
 
 def css(path):
     src = path.read_text(encoding="utf-8")
+    base = src
     if path.suffix.lower() != ".css":
         reader = StyleReader()
         reader.feed(src)
         reader.close()
         src = ";\n".join(reader.blocks)
+        base = next((css for css in reader.stylesheets if ":root" in css), src)
     src = re.sub(r"/\*.*?\*/", "", src, flags=re.DOTALL)
     return {
+        "brand_candidate": css_candidate(
+            path.name, re.sub(r"/\*.*?\*/", "", base, flags=re.DOTALL)
+        ),
         "declarations": re.findall(
             r"(--[\w-]+|font-family|font-size|font|border-radius|box-shadow)\s*:\s*([^;{}]+)", src
         ),
@@ -162,6 +174,33 @@ def inspect(path):
     if reader is None:
         raise ValueError("unsupported input")
     data = reader(path)
+    if data.get("themes"):
+        theme = data["themes"][0]
+        colors = theme["colors"]
+        candidate = {"source": path.name, "confirmed": False}
+        typography = theme.get("typography", {})
+        if "sizes_pt" in typography:
+            candidate["sizes_pt"] = typography["sizes_pt"]
+        candidate["fonts"] = {
+            role: dict(group) for role, group in typography.get("fonts", {}).items()
+        }
+        if all(k in colors for k in ("lt1", "dk1", "accent1")):
+            candidate["colors"] = {"light": [colors[k] for k in ("lt1", "dk1", "accent1")]}
+        roles = candidate["fonts"]
+        for role, slot in (("display", "majorFont"), ("body", "minorFont")):
+            for key, fields in (("latin", ["latin"]), ("cjk", ["ea", "Hant", "Hans"])):
+                primary = next(
+                    (
+                        theme["fonts"][slot + "." + f]
+                        for f in fields
+                        if slot + "." + f in theme["fonts"]
+                    ),
+                    None,
+                )
+                if primary:
+                    group = roles.setdefault(role, {})
+                    group[key] = list(dict.fromkeys([primary, *group.get(key, [])]))
+        data["brand_candidate"] = candidate
     fonts = set(data.get("explicit_fonts", {})) | set(data.get("fonts", {}))
     for theme in data.get("themes", []):
         fonts.update(theme["fonts"].values())

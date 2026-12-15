@@ -4,21 +4,44 @@ from html import escape as esc
 from pathlib import Path
 from string import Template
 
+from composition import short_code, table_rows
 from speaker import note_lines
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 
 
+def font_stack(t, role):
+    stack = t["fonts"][role]
+    names = list(dict.fromkeys([*stack["latin"], *stack["cjk"]]))
+    generic = (
+        "monospace" if role == "mono" else "serif" if "Georgia" in stack["latin"] else "sans-serif"
+    )
+    return ",".join([*(f'"{name}"' for name in names), generic])
+
+
 def variables(t):
     units = {
         k: f"{t[k] / 9.6:g}cqw"
-        for k in ("body", "title", "display", "label", "margin", "radius", "shadow")
+        for k in (
+            "body",
+            "title",
+            "display",
+            "label",
+            "margin",
+            "radius",
+            "shadow",
+            "gap",
+            "hero",
+            "code",
+        )
     }
     colors = {k: "#" + t[k] for k in ("canvas", "accent", "text")}
     css = dict(
         **units,
         **colors,
-        font=f'"{t["font"]}","{t["cjk"]}",sans-serif',
+        font=font_stack(t, "body"),
+        heading=font_stack(t, "display"),
+        mono=font_stack(t, "mono"),
         motion=f"{t['motion']}ms",
         columns=t["columns"],
     )
@@ -30,8 +53,23 @@ def frame(s, r, t, route):
     lines = [esc(x) for x in s["body"]]
     body = "".join(f"<p>{line}</p>" for line in lines)
     if layout == "code-walkthrough":
-        body = "<pre><code>" + "\n".join(lines) + "</code></pre>"
-    elif layout == "timeline":
+        modifier = ' class="compact-code"' if short_code(s["body"]) else ""
+        body = f"<pre{modifier}><code>" + "\n".join(lines) + "</code></pre>"
+    elif layout == "comparison":
+        body = "".join(
+            "<p>" + (f"<strong>{first}</strong>{sep}<span>{rest}</span>" if sep else first) + "</p>"
+            for first, sep, rest in (line.partition("\n") for line in lines)
+        )
+    elif layout == "quote":
+        body = f"<cite>{lines[0]}</cite>" + "".join(f"<p>{line}</p>" for line in lines[1:])
+    elif layout == "table":
+        rows = table_rows(s["body"])
+        head = "".join(f'<th scope="col">{esc(cell)}</th>' for cell in rows[0])
+        cells = "".join(
+            "<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>" for row in rows[1:]
+        )
+        body = f"<table><thead><tr>{head}</tr></thead><tbody>{cells}</tbody></table>"
+    elif layout in ("timeline", "flow"):
         body = "<ol>" + "".join(f"<li>{line}</li>" for line in lines) + "</ol>"
     if r["metrics"]:
         bars = []
@@ -40,7 +78,15 @@ def frame(s, r, t, route):
             bar = ""
             if m["kind"] == "share":
                 width = m["count"] * 100 / m["n"]
-                bar = f'<i><b style="width:{width}%"></b></i>'
+                if layout == "big-number":
+                    name, fraction, pct = label.rsplit("  ", 2)
+                    label = (
+                        f"<span>{name}</span>  <strong>{fraction}</strong>  <small>{pct}</small>"
+                    )
+                elif layout == "dot-plot":
+                    bar = f'<i><b style="left:{width}%"></b></i>'
+                else:
+                    bar = f'<i><b style="width:{width}%"></b></i>'
             else:
                 diffs = [old - new for _, old, new in m["pairs"]]
                 peak = max(map(abs, diffs)) or 1
@@ -55,9 +101,9 @@ def frame(s, r, t, route):
         body = f'<figure role="img" aria-label="{alt}">' + "".join(bars) + "</figure>" + body
     sources = list(dict.fromkeys(esc(m["source"]) for m in r["metrics"]))
     source = " · ".join(sources)
-    return f'''<div class="frame" style="{variables(t)}">
+    return f'''<div class="frame" data-page="{s["id"]}" data-route="{s["role"]}" data-preset="{t["preset"]}" style="{variables(t)}">
 <section class="slide {layout} {t["family"]}">
-<header>{esc(s["section"])}<span>{route}</span></header>
+<header><span class="badge">{esc(s["section"])}</span><span>{route}</span></header>
 <div class="content"><h2>{esc(s["takeaway"])}</h2><div class="body">{body}</div></div>
 <footer><span>{source}</span><strong>{s["id"]}</strong></footer>
 </section></div>'''
@@ -87,13 +133,13 @@ def slide(s, r, t, route):
 {details}<aside>{notes}</aside></article>'''
 
 
-def page(d, content, mode):
+def page(d, content, mode, css=""):
     return Template((TEMPLATES / "deck.html").read_text(encoding="utf-8")).substitute(
         lang=esc(d.get("lang", "zh-TW")),
         title=esc(d["title"]),
         content=content,
         mode=mode,
-        css=(TEMPLATES / "deck.css").read_text(encoding="utf-8"),
+        css=(TEMPLATES / "deck.css").read_text(encoding="utf-8") + "\n" + css,
         js=(TEMPLATES / "deck.js").read_text(encoding="utf-8") if mode == "live" else "",
     )
 
@@ -106,7 +152,7 @@ def gallery(d, previews):
     return page(d, "".join(items), "gallery")
 
 
-def render(d, t, rows):
+def render(d, t, rows, css=""):
     total = sum(s["role"] == "main" for s in rows)
     index = 0
     pages = []
@@ -114,4 +160,4 @@ def render(d, t, rows):
         index += s["role"] == "main"
         route = f"{index} / {total}" if s["role"] == "main" else "＋"
         pages.append(slide(s, r, t, route))
-    return page(d, "".join(pages), "live")
+    return page(d, "".join(pages), "live", css)

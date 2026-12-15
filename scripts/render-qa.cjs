@@ -4,6 +4,29 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 
+// Query glyph usage after layout. CSS declarations and fc-match only predict it.
+async function platformFonts(session, root) {
+  const roles = {
+    display: 'h2, .comparison .body strong, .bar strong, th',
+    body: '.body p, .comparison p span, li, td, .bar, .bar span, footer span',
+    mono: 'header span, footer strong, code, cite, .bar small',
+  };
+  const {root: document} = await session.send('DOM.getDocument');
+  const used = {};
+  for (const [role, selectors] of Object.entries(roles)) {
+    const {nodeIds} = await session.send('DOM.querySelectorAll', {
+      nodeId: document.nodeId, selector: root+' :is('+selectors+')'
+    });
+    const families = new Set();
+    for (const nodeId of nodeIds) {
+      const {fonts} = await session.send('CSS.getPlatformFontsForNode',{nodeId});
+      for (const font of fonts) if (font.glyphCount) families.add(font.familyName);
+    }
+    used[role] = [...families];
+  }
+  return used;
+}
+
 async function check(file, out) {
   const probe = fs.readFileSync(path.join(__dirname,'check-layout.js'),'utf8');
   const browser = await launchChromium();
@@ -14,6 +37,11 @@ async function check(file, out) {
     const page = await browser.newPage({offline:true,reducedMotion:'reduce'});
     page.on('pageerror',e => errors.push(e.message));
     await page.goto(pathToFileURL(file).href);
+    const session = await page.context().newCDPSession(page);
+    await session.send('DOM.enable');
+    await session.send('CSS.enable');
+    await page.evaluate(() => document.fonts.ready);
+    const fonts = [];
     const gallery = await page.locator('body.gallery').count();
     const ids = await page.locator('article').evaluateAll(items => items.map(i => i.id));
     if (!gallery && !ids.length) throw Error('No pages');
@@ -36,9 +64,30 @@ async function check(file, out) {
           return header.bottom > content.top+1 || footer.top < content.bottom-1 ||
             el.scrollHeight > el.clientHeight+2 || el.scrollWidth > el.clientWidth+2;
         });
-        if (!data.checked || overflow || data.findings.length) errors.push(id+' @ '+width);
-        report.push({id,width,overflow,...data});
-        if (width===1440) await slide.screenshot({path:path.join(out,id+'.png')});
+        // An invisible element would otherwise disappear from the geometry probe.
+        const hiddenText = await slide.evaluate(el => {
+          const walker = document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+          const hidden = [];
+          while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (!node.textContent.trim()) continue;
+            const owner = node.parentElement;
+            if (!owner.checkVisibility({opacityProperty:true,visibilityProperty:true}) ||
+                parseFloat(getComputedStyle(owner).fontSize) === 0) hidden.push(owner.tagName);
+          }
+          return hidden;
+        });
+        if (!data.checked || overflow || hiddenText.length || data.findings.length) errors.push(id+' @ '+width);
+        report.push({id,width,overflow,hiddenText,...data});
+        if (width===1440) {
+          await slide.screenshot({path:path.join(out,id+'.png')});
+          const requested = await slide.evaluate(el => {
+            const style = getComputedStyle(el);
+            return {display:style.getPropertyValue('--heading'),body:style.getPropertyValue('--font'),
+              mono:style.getPropertyValue('--mono')};
+          });
+          fonts.push({id,requested,used:await platformFonts(session,root)});
+        }
       }
     }
     if (gallery) {
@@ -53,6 +102,7 @@ async function check(file, out) {
       await page.addStyleTag({content:'@page {size:A4 portrait;margin:12mm}'});
       await print('handout');
     }
+    fs.writeFileSync(path.join(out,'fonts.json'),JSON.stringify(fonts,null,2));
     fs.writeFileSync(path.join(out,'layout.json'),JSON.stringify({report,errors},null,2));
     if (errors.length) throw Error('Review layout.json: '+errors.join(', '));
     console.log(report.length+' rendered states checked');

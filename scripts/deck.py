@@ -8,6 +8,7 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from composition import apply_design, check_css, review, table_rows
 from dependencies import optional_import
 from speaker import note_lines
 from styles import LAYOUTS, PRESETS, tokens
@@ -58,6 +59,8 @@ def compile_slide(s, ledger, t, preview, level):
         or not all(isinstance(line, str) and line.strip() for line in lines)
     ):
         raise ValueError(f"{sid}: {layout} requires {low}–{high} body lines")
+    if layout == "table":
+        table_rows(lines)
     refs = s.get("ledger", [])
     if not isinstance(refs, list) or len(set(refs)) != len(refs):
         raise ValueError(f"{sid}: use unique ledger IDs")
@@ -66,6 +69,8 @@ def compile_slide(s, ledger, t, preview, level):
         raise ValueError(f"{sid}: wrong number of ledger rows for {layout}")
     if ms:
         require(s, "alt")
+        if layout in ("big-number", "dot-plot") and any(m["kind"] != "share" for m in ms):
+            raise ValueError(f"{sid}: {layout} needs share metrics")
         if len({(m["kind"], m["scope"], m["group"]) for m in ms}) > 1:
             raise ValueError(f"{sid}: split incompatible metrics")
         if ms[0]["kind"] == "saving" and (len(ms) != 1 or len(ms[0]["pairs"]) > 8):
@@ -297,6 +302,9 @@ def build(args):
             from powerpoint import export
 
     d = read(args.spec)
+    if args.design:
+        d = apply_design(d, read(args.design))
+    css = check_css(args.bespoke.read_text(encoding="utf-8")) if args.bespoke else None
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     if args.preview:
@@ -347,10 +355,13 @@ def build(args):
         ):
             print(f"REVIEW missing {secs}s cut plan")
     pack = speaker_pack(d, rows, run)
+    write(out / "review.json", review(d))
     write(out / "audit.json", plan)
     write(out / "tokens.json", t)
     write(out / "speaker-pack.md", pack)
     write(out / "deck.html", render(d, t, rows))
+    if css is not None:
+        write(out / "bespoke.html", render(d, t, rows, css))
     if args.pptx:
         export(d, t, rows, out / "deck.pptx", notes_text)
 
@@ -363,6 +374,10 @@ if __name__ == "__main__":
     modes.add_argument("--preview", metavar="ID")
     modes.add_argument("--samples", nargs="+", metavar="ID")
     p.add_argument("--styles", nargs="+", choices=PRESETS)
+    p.add_argument(
+        "--design", type=Path, help="presentation-only JSON with style and/or layouts by ID"
+    )
+    p.add_argument("--bespoke", type=Path, help="additional local CSS for a second HTML view")
     p.add_argument("--pptx", action="store_true")
     p.add_argument("--run", type=Path)
     args = p.parse_args()
@@ -370,9 +385,9 @@ if __name__ == "__main__":
         args.styles
         and not args.preview
         or (args.preview or args.samples)
-        and (args.pptx or args.run)
+        and (args.pptx or args.run or args.bespoke)
     ):
-        p.error("use --styles with --preview and --pptx/--run only on full builds")
+        p.error("use --styles with --preview and --pptx/--run/--bespoke only on full builds")
     try:
         build(args)
     except (
