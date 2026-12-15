@@ -200,6 +200,45 @@ class DeckTests(unittest.TestCase):
                 self.assertIn('class="slide ' + name + " ", html)
 
     @unittest.skipUnless(importlib.util.find_spec("pptx"), "optional python-pptx")
+    def test_pptx_theme_round_trip(self):
+        for preset, lang, script in [
+            ("corporate", "zh-TW", "Hant"),
+            ("technical", "zh-CN", "Hans"),
+            ("editorial", "zh-TW", "Hant"),
+        ]:
+            with self.subTest(preset=preset, lang=lang):
+                self.d.update(style={"preset": preset}, lang=lang)
+                self.cli("--pptx")
+                tokens = deck.read(self.out / "tokens.json")
+                card = json.loads(
+                    subprocess.check_output(
+                        [
+                            sys.executable,
+                            str(ROOT / "scripts/inspect-style.py"),
+                            str(self.out / "deck.pptx"),
+                        ]
+                    )
+                )
+                obs = card["observations"]
+                self.assertTrue(obs["themes"])
+                for theme in obs["themes"]:
+                    for role, key in (
+                        ("lt1", "canvas"),
+                        ("dk1", "text"),
+                        ("dk2", "text"),
+                        ("accent1", "accent"),
+                    ):
+                        self.assertEqual(theme["colors"][role], tokens[key])
+                        self.assertIn(tokens[key], obs["explicit_colors"])
+                    self.assertEqual(
+                        [theme["colors"]["accent1"], theme["colors"]["accent2"]], tokens["chart"]
+                    )
+                    for face in ("majorFont", "minorFont"):
+                        for slot, key in (("latin", "font"), ("ea", "cjk"), (script, "cjk")):
+                            self.assertEqual(theme["fonts"][face + "." + slot], tokens[key])
+                            self.assertIn(tokens[key], obs["explicit_fonts"])
+
+    @unittest.skipUnless(importlib.util.find_spec("pptx"), "optional python-pptx")
     def test_pptx_and_ingestion(self):
         self.cli("--pptx")
         pptx = self.out / "deck.pptx"

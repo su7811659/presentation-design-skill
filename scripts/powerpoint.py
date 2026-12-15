@@ -1,5 +1,6 @@
 """Editable 16:9 adapter. All dimensions below are points."""
 
+from lxml import etree
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData, XyChartData
 from pptx.dml.color import RGBColor
@@ -11,10 +12,52 @@ from pptx.enum.chart import (
 )
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
+from pptx.opc.constants import CONTENT_TYPE
+from pptx.opc.package import XmlPart
 from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Pt
 
 rgb = RGBColor.from_string
+
+
+def apply_theme(prs, tokens, lang):
+    """Keep the generated slide and notes masters consistent with direct formatting."""
+    # The built-in master's clrMap maps tx1/2 to dk1/2 and bg1/2 to lt1/2.
+    colors = {
+        "dk1": tokens["text"],
+        "dk2": tokens["text"],
+        "lt1": tokens["canvas"],
+        "lt2": tokens["canvas"],
+        "hlink": tokens["accent"],
+        "folHlink": tokens["text"],
+    }
+    chart = tokens["chart"]
+    for index in range(6):
+        colors[f"accent{index + 1}"] = chart[index % len(chart)]
+    script = "Hans" if lang in ("zh-CN", "zh-Hans") else "Hant"
+    for part in prs.part.package.iter_parts():
+        if part.content_type != CONTENT_TYPE.OFC_THEME:
+            continue
+        root = part._element if isinstance(part, XmlPart) else etree.fromstring(part.blob)
+        scheme = root.find(".//{*}clrScheme")
+        fonts = root.find(".//{*}fontScheme")
+        for node in (root, scheme, fonts):
+            node.set("name", tokens["preset"])
+        for role, color in colors.items():
+            slot = scheme.find("{*}" + role)
+            # Replace system colors as well, so the host OS cannot change the result.
+            slot.clear()
+            slot.append(OxmlElement("a:srgbClr"))
+            slot[0].set("val", color)
+        for family in ("majorFont", "minorFont"):
+            face = fonts.find("{*}" + family)
+            face.find("{*}latin").set("typeface", tokens["font"])
+            face.find("{*}ea").set("typeface", tokens["cjk"])
+            face.find(f"{{*}}font[@script='{script}']").set("typeface", tokens["cjk"])
+        if not isinstance(part, XmlPart):
+            part.blob = etree.tostring(
+                root, encoding="UTF-8", xml_declaration=True, standalone=True
+            )
 
 
 def fill(shape, color):
@@ -168,4 +211,6 @@ def export(d, t, rows, path, notes_text):
         i += s["role"] == "main"
         route = f"{i} / {total}" if s["role"] == "main" else "＋"
         page(prs, s, row, t, route, notes_text(s, row))
+    # Accessing notes_slide above creates the second theme lazily.
+    apply_theme(prs, t, d.get("lang", "zh-TW"))
     prs.save(path)
