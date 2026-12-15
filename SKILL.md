@@ -31,6 +31,8 @@ For critique, a local fix, a rehearsal of an existing talk or a requested interm
 
 Use the compiled route alone when the user explicitly prioritizes PowerPoint, is under time pressure or wants only a quick internal report. Internal audiences and portable delivery alone do not trigger the shortcut. Honor explicit output and design requests.
 
+For matching bespoke HTML and editable PowerPoint, design a [shared scene](references/scene.md) with stable objects, text bindings and token roles. Use CSS-only composition for web-specific designs. Keep the compiled outputs as companions.
+
 Keep **one spec** for page order, copy, evidence, ledger IDs, notes and seconds. Put any content change discovered during bespoke work back into that spec, rebuild both views and compare visible content, caveats and pointing cues. Never maintain a second script or edit generated output.
 
 For each delivered format, capture screenshots and a contact sheet. Inspect every page including backup at full size. Log issues, corrections and retests by ID, or record why the page works unchanged. If screenshots are unavailable, mark the output as a review draft. Check layout variety, type roles, chart choice and whitespace rhythm separately. Explain every run of three or more matching layouts or revise it. A clean audit alone leaves [visual review](references/review-gates.md) pending.

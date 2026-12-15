@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Default to bespoke composition. Added shared scene objects for offline HTML and editable native PPTX, text fit warnings and post-export checks against the original spec.
+
 - Added story approval before production, three collaboration modes, outcome-based routing for twelve talk types and local preference records.
 - Added a speaker pack, rehearsal timing import and export, cut and Q&A validation, recall practice and an independent review gate.
 - Added named layouts, preset variants, style comparisons, local template inspection and contrast checks.

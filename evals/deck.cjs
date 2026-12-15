@@ -85,6 +85,13 @@ const assert = require('node:assert/strict');
       return load('layout').report.map(p=>p.inventory.visible);
     };
     assert.deepEqual(runQA('bespoke'),runQA('deck'));
+    build('--scene','examples/scene.json');
+    const sceneText = runQA('bespoke');
+    assert.ok(sceneText.some(text=>text.includes('8/12')));
+    await page.goto(pathToFileURL(path.join(dir,'bespoke.html')).href);
+    await key('r');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.equal(await page.locator('article:visible').count(),5);
     assert.deepEqual(errors,[]);
     console.log('Offline navigation, presenter, rehearsal export and mobile reading passed');
   } finally {

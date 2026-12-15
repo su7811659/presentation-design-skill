@@ -30,7 +30,7 @@ python3 -B scripts/deck.py examples/deck.json --out work
 
 Open `work/gallery.html`, `work/samples.html` and `work/deck.html` locally. Press P for presenter view, I for search, Esc to return and R for reading. The full build also writes the speaker pack, resolved tokens and audit plan. Add `--pptx` with python-pptx installed. See [production](references/production.md) for optional PDF, handout, QA and timed-run commands. Never distribute internal notes or ledger data without checking the output.
 
-The skill defaults to bespoke design with a compiled companion. Add `--design examples/design.json --bespoke examples/bespoke.css` to the full example to compare compiled and individually composed HTML from one spec. See the [two-view workflow](references/production.md#two-views-of-one-spec). Inspect every page after generating the contact sheet, including font substitutions and the layout warnings in `review.json`.
+The skill defaults to bespoke design with a compiled companion. For matching HTML and native PowerPoint, add `--scene examples/scene.json --pptx`. Review [scene authoring and verification](references/scene.md). For HTML-only customization add `--design examples/design.json --bespoke examples/bespoke.css` to the full example to compare compiled and individually composed HTML from one spec. See the [two-view workflow](references/production.md#two-views-of-one-spec). Inspect every page after generating the contact sheet, including font substitutions and the layout warnings in `review.json`.
 
 ## Checks and evaluation
 

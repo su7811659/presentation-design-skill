@@ -7,9 +7,9 @@ const {pathToFileURL} = require('node:url');
 // Query glyph usage after layout. CSS declarations and fc-match only predict it.
 async function platformFonts(session, root) {
   const roles = {
-    display: 'h2, .comparison .body strong, .bar strong, th',
-    body: '.body p, .comparison p span, li, td, .bar, .bar span, footer span',
-    mono: 'header span, footer strong, code, cite, .bar small',
+    display: 'h2:not([data-font]), [data-font=display], .comparison .body strong, .bar strong, th',
+    body: '[data-font=body], .body p, .comparison p span, li, td, .bar, .bar span, footer span',
+    mono: '[data-font=mono], header span, footer strong, code, cite, .bar small',
   };
   const {root: document} = await session.send('DOM.getDocument');
   const used = {};
@@ -60,6 +60,10 @@ async function check(file, out) {
         const root = gallery ? 'main > div:nth-child('+(i+1)+') .slide' : '#'+id+' .slide';
         const data = await page.evaluate(probe+'('+JSON.stringify({root})+')');
         const overflow = await slide.evaluate(el => {
+          if (el.classList.contains('scene')) {
+            return Array.from(el.querySelectorAll('.copy')).some(box =>
+              box.scrollWidth > box.clientWidth+2 || box.scrollHeight > box.clientHeight+2);
+          }
           const [header,content,footer] = Array.from(el.children,x => x.getBoundingClientRect());
           return header.bottom > content.top+1 || footer.top < content.bottom-1 ||
             el.scrollHeight > el.clientHeight+2 || el.scrollWidth > el.clientWidth+2;

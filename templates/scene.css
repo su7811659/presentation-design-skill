@@ -1,0 +1,20 @@
+/* Fixed 960 x 540 pt coordinates shared with native PowerPoint shapes. */
+.slide.scene {display:block;padding:0;position:relative;background:var(--paper)}
+.scene .node {position:absolute;margin:0;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+.scene .geometry {background:var(--ink)}
+.scene .ellipse {border-radius:50%}
+.scene .triangle {clip-path:polygon(50% 0,100% 100%,0 100%)}
+.scene .parallelogram {clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
+.slide.scene .copy {display:flex;flex-direction:column;justify-content:center;color:var(--ink);
+  text-align:var(--align);white-space:pre;letter-spacing:normal;line-height:1.22;
+  font-weight:var(--weight);font-size:var(--pt);font-family:var(--face)}
+.scene .plot {display:flex;flex-direction:column;justify-content:space-around}
+.scene .plot i {display:block;background:var(--ink)}
+@media screen and (max-width:700px) {
+ .reading .slide.scene {padding:1rem;background:var(--canvas)}
+ .reading .slide.scene .node {position:static;display:block;width:auto;height:auto;margin:.6rem 0;
+  font-size:18px;white-space:pre-wrap;text-align:left;color:var(--text)}
+ .reading .slide.scene h2.node {font-size:24px}
+ .reading .slide.scene .geometry,.reading .slide.scene .plot {display:none}
+ .reading .slide.scene img.node {max-width:100%}
+}

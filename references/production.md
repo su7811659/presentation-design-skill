@@ -36,7 +36,7 @@ Omit `--pptx` for a standard-library build. Output includes `deck.html`, optiona
 
 ### Two views of one spec
 
-Start with bespoke composition and generate its compiled companion from the same spec. Use the standalone compiled build above for a PowerPoint-first request, a tight deadline or a quick internal report. The following example adds an optional design file and a page-specific stylesheet.
+Start with bespoke composition and generate its compiled companion from the same spec. Use the standalone compiled build above for a PowerPoint-first request, a tight deadline or a quick internal report. For a shared composition across editable PowerPoint and HTML, use the [scene workflow](scene.md). It also produces the compiled outputs. Use the following CSS alternative for web-specific composition. It has no effect on native PowerPoint geometry.
 
 ```sh
 python3 scripts/deck.py examples/deck.json --out work/dual --design examples/design.json --bespoke examples/bespoke.css --pptx

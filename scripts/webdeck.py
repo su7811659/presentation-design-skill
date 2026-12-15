@@ -1,5 +1,6 @@
 """Render escaped content as static, offline slides. No data is executed as JS."""
 
+from base64 import b64encode
 from html import escape as esc
 from pathlib import Path
 from string import Template
@@ -109,7 +110,42 @@ def frame(s, r, t, route):
 </section></div>'''
 
 
-def slide(s, r, t, route):
+def scene_frame(s, t, scene):
+    nodes = []
+    for o in scene["objects"]:
+        coords = ";".join(f"--{k}:{v / 9.6:g}cqw" for k, v in zip("xywh", o["box"]))
+        style = coords + ";--ink:#" + o.get("ink", t["text"])
+        ident = f'data-object="{o["id"]}"'
+        if o["type"] == "text":
+            face = {"display": "heading", "body": "font", "mono": "mono"}[o["font"]]
+            style += f";--face:var(--{face});--align:{o['align']};--weight:{700 if o['bold'] else 400};--pt:{o['pt'] / 9.6:g}cqw"
+            tag = "h2" if o["ref"] == "takeaway" else "div"
+            nodes.append(
+                f'<{tag} {ident} class="node copy" data-font="{o["font"]}" style="{style}">{esc(o["text"])}</{tag}>'
+            )
+        elif o["type"] == "shape":
+            nodes.append(
+                f'<div {ident} class="node geometry {o["kind"]}" aria-hidden="true" style="{style}"></div>'
+            )
+        elif o["type"] == "image":
+            src = f"data:image/{o['mime']};base64," + b64encode(o["data"]).decode("ascii")
+            nodes.append(
+                f'<img {ident} class="node" alt="{esc(o["alt"])}" src="{src}" style="{style}">'
+            )
+        else:
+            ms = o["metrics"]
+            bars = "".join(
+                f'<i style="width:{m["count"] / m["n"] * 100:g}%;height:{50 / len(ms):g}%"></i>'
+                for m in ms
+            )
+            nodes.append(
+                f'<div {ident} class="node plot" role="img" aria-label="{esc(o["alt"])}" style="{style}">{bars}</div>'
+            )
+    return f'''<div class="frame" data-page="{s["id"]}" data-route="{s["role"]}" data-preset="{t["preset"]}" style="{variables(t)}">
+<section class="slide scene" style="--paper:#{scene["canvas"]}">{"".join(nodes)}</section></div>'''
+
+
+def slide(s, r, t, route, scene=None):
     table = ""
     if r["metrics"]:
         cells = []
@@ -129,7 +165,7 @@ def slide(s, r, t, route):
     n = s.get("notes", {})
     notes = "".join(f"<p>{esc(line)}</p>" for line in note_lines(n))
     return f'''<article id="{s["id"]}" data-role="{s["role"]}" data-seconds="{r["planned_s"]}" tabindex="-1">
-{frame(s, r, t, route)}
+{scene_frame(s, t, scene) if scene is not None else frame(s, r, t, route)}
 {details}<aside>{notes}</aside></article>'''
 
 
@@ -152,12 +188,14 @@ def gallery(d, previews):
     return page(d, "".join(items), "gallery")
 
 
-def render(d, t, rows, css=""):
+def render(d, t, rows, css="", scenes=None):
+    if scenes is not None:
+        css = (TEMPLATES / "scene.css").read_text(encoding="utf-8")
     total = sum(s["role"] == "main" for s in rows)
     index = 0
     pages = []
     for s, r in zip(d["slides"], rows):
         index += s["role"] == "main"
         route = f"{index} / {total}" if s["role"] == "main" else "＋"
-        pages.append(slide(s, r, t, route))
+        pages.append(slide(s, r, t, route, scenes[len(pages)] if scenes else None))
     return page(d, "".join(pages), "live", css)

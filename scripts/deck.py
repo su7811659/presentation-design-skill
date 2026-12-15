@@ -354,6 +354,18 @@ def build(args):
             c["save_s"] == secs for c in d.get("cuts", [])
         ):
             print(f"REVIEW missing {secs}s cut plan")
+    if args.scene and "scene" in d:
+        raise ValueError("supply either --scene or spec.scene")
+    scene = read(args.scene) if args.scene else d.get("scene")
+    scenes = None
+    if scene is not None:
+        from scene import resolve
+
+        if css is not None:
+            raise ValueError("choose scene or CSS bespoke mode")
+        scenes, warnings = resolve(d, scene, rows, t, args.spec.parent)
+        for warning in warnings:
+            print("REVIEW possible text overflow", warning)
     pack = speaker_pack(d, rows, run)
     write(out / "review.json", review(d))
     write(out / "audit.json", plan)
@@ -364,6 +376,16 @@ def build(args):
         write(out / "bespoke.html", render(d, t, rows, css))
     if args.pptx:
         export(d, t, rows, out / "deck.pptx", notes_text)
+    if scenes is not None:
+        report = {"overflow_warnings": warnings, "pptx": None}
+        write(out / "bespoke.html", render(d, t, rows, scenes=scenes))
+        if args.pptx:
+            from native_scene import verify
+
+            path = out / "bespoke.pptx"
+            export(d, t, rows, path, notes_text, scenes)
+            report["pptx"] = verify(path, scenes, d, rows, notes_text)
+        write(out / "scene-audit.json", report)
 
 
 if __name__ == "__main__":
@@ -377,6 +399,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--design", type=Path, help="presentation-only JSON with style and/or layouts by ID"
     )
+    p.add_argument("--scene", type=Path, help="shared bespoke HTML and native PPTX geometry")
     p.add_argument("--bespoke", type=Path, help="additional local CSS for a second HTML view")
     p.add_argument("--pptx", action="store_true")
     p.add_argument("--run", type=Path)
@@ -385,9 +408,11 @@ if __name__ == "__main__":
         args.styles
         and not args.preview
         or (args.preview or args.samples)
-        and (args.pptx or args.run or args.bespoke)
+        and (args.pptx or args.run or args.bespoke or args.scene)
     ):
-        p.error("use --styles with --preview and --pptx/--run/--bespoke only on full builds")
+        p.error(
+            "use --styles with --preview and --pptx/--run/--bespoke/--scene only on full builds"
+        )
     try:
         build(args)
     except (

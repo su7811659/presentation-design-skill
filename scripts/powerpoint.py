@@ -141,6 +141,7 @@ def chart(slide, s, ms, t, x, y, w, h):
         c.value_axis.maximum_scale = 1
         c.value_axis.tick_label_position = XL_TICK_LABEL_POSITION.NONE
         c.plots[0].gap_width = 100
+    return shape
 
 
 def page(prs, s, row, t, route, notes):
@@ -334,7 +335,7 @@ def page(prs, s, row, t, route, notes):
     slide.notes_slide.notes_text_frame.text = notes
 
 
-def export(d, t, rows, path, notes_text):
+def export(d, t, rows, path, notes_text, scenes=None):
     prs = Presentation()
     prs.slide_width, prs.slide_height = Pt(960), Pt(540)
     prs.core_properties.title = d["title"]
@@ -343,7 +344,12 @@ def export(d, t, rows, path, notes_text):
     for s, row in zip(d["slides"], rows):
         i += s["role"] == "main"
         route = f"{i} / {total}" if s["role"] == "main" else "＋"
-        page(prs, s, row, t, route, notes_text(s, row))
+        if scenes is None:
+            page(prs, s, row, t, route, notes_text(s, row))
+        else:
+            from native_scene import draw
+
+            draw(prs, scenes[len(prs.slides)], t, notes_text(s, row))
     # Accessing notes_slide above creates the second theme lazily.
     apply_theme(prs, t, d.get("lang", "zh-TW"))
     prs.save(path)
